@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:30</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:42</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -146,7 +146,39 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 1 - normal</description>
+                <description>D1 shift Play/Pause - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.playButtonInput</key>
+                <status>0x90</status>
+                <midino>0x47</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D1 shift Play/Pause - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.playButtonInput</key>
+                <status>0x91</status>
+                <midino>0x47</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D1 shift Play/Pause - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>PioneerDDJGRV6.playButtonInput</key>
+                <status>0x92</status>
+                <midino>0x47</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D1 shift Play/Pause - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>PioneerDDJGRV6.playButtonInput</key>
+                <status>0x93</status>
+                <midino>0x47</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D2 set/call cue - Deck 1 - normal</description>
                 <group>[Channel1]</group>
                 <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x90</status>
@@ -154,7 +186,7 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 2 - normal</description>
+                <description>D2 set/call cue - Deck 2 - normal</description>
                 <group>[Channel2]</group>
                 <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x91</status>
@@ -162,7 +194,7 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 3 - normal</description>
+                <description>D2 set/call cue - Deck 3 - normal</description>
                 <group>[Channel3]</group>
                 <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x92</status>
@@ -170,11 +202,43 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 4 - normal</description>
+                <description>D2 set/call cue - Deck 4 - normal</description>
                 <group>[Channel4]</group>
                 <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x93</status>
                 <midino>0x0C</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D2 shift+cue start_play - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
+                <status>0x90</status>
+                <midino>0x48</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D2 shift+cue start_play - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
+                <status>0x91</status>
+                <midino>0x48</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D2 shift+cue start_play - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
+                <status>0x92</status>
+                <midino>0x48</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D2 shift+cue start_play - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
+                <status>0x93</status>
+                <midino>0x48</midino>
                 <options><Script-Binding/></options>
             </control>
         <!-- jog dial start -->

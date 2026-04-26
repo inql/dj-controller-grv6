@@ -154,27 +154,30 @@ def section_deck(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0x90", 16) + i)
         xc.print(il, "control", entries)
 
-    # Play/Pause + Shift+Play (reverseroll) — handled by PlayButton Component
+    # Play/Pause (0x0B) and Shift+Play (0x47) — both handled by PlayButton Component.
+    # Hardware sends 0x0B normally, 0x47 when SHIFT is held. PlayButton checks the
+    # deck's shift state and uses reverseroll when shifted, play when unshifted.
     xc.kv["key"] = f"{prefix}.playButtonInput"
-    xc.kv["midino"] = "0x0B"
     xc.kv["options"] = "<Script-Binding/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D1", "Play/Pause", i + 1, "normal")
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
+    for midino, label in [("0x0B", "Play/Pause"), ("0x47", "shift Play/Pause")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D1", label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
-    # CUE + Shift+CUE (start_play) — handled by CueButton Component
+    # CUE (0x0C) and Shift+CUE (0x48) — both handled by CueButton Component.
+    # Hardware sends 0x0C normally, 0x48 when SHIFT is held.
     xc.kv["key"] = f"{prefix}.cueButtonInput"
-    xc.kv["midino"] = "0x0C"
     xc.kv["options"] = "<Script-Binding/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D2", "set/call cue, back cue", i + 1, "normal"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
+    for midino, label in [("0x0C", "set/call cue"), ("0x48", "shift+cue start_play")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D2", label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
     # turn the jog
     xc.comment(il, "control", "<!-- jog dial start -->")
