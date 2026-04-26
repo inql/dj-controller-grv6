@@ -37,6 +37,9 @@ PioneerDDJGRV6.loopAdjustIn = [false, false, false, false];
 PioneerDDJGRV6.loopAdjustOut = [false, false, false, false];
 PioneerDDJGRV6.loopAdjustMultiply = 50;
 
+// Tempo range button cycles through these values (Phase 7)
+PioneerDDJGRV6.tempoRanges = [0.06, 0.1, 0.16, 0.25];
+
 // Beatjump pad sizes (beatjump_size values) — used in Phase 6 performance pads
 PioneerDDJGRV6.beatjumpSizeForPad = {
   0x20: -1, // PAD 1
