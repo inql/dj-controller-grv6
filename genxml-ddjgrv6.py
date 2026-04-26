@@ -181,33 +181,18 @@ def section_deck(xc, num_decks):
 
     # turn the jog
     xc.comment(il, "control", "<!-- jog dial start -->")
-    xc.kv["key"] = f"{prefix}.jogTurn"
-    xc.kv["midino"] = "0x22"
+    # All three wheel midinos route to the same Component inputWheel handler.
+    xc.kv["key"] = f"{prefix}.jogWheelInput"
     xc.kv["options"] = "<Script-Binding/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter Vinyl mode ON", i + 1, "scratch"
-        )
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
+    for midino, label in [("0x22", "Vinyl mode ON scratch"), ("0x21", "pitch bend"), ("0x23", "Vinyl mode OFF pitch bend")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D4", "Jog Platter " + label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
+            xc.print(il, "control", entries)
 
-    xc.kv["midino"] = "0x21"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D4", "Jog Platter", i + 1, "pitch bend")
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
-
-    xc.kv["midino"] = "0x23"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter Vinyl mode OFF", i + 1, "pitch bend"
-        )
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
-
+    # Shift+jog search stays as a raw function (different midino, different behavior)
     xc.kv["key"] = f"{prefix}.jogSearch"
     xc.kv["midino"] = "0x29"
     for i in range(num_decks):
@@ -216,27 +201,15 @@ def section_deck(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
         xc.print(il, "control", entries)
 
-    xc.kv["key"] = f"{prefix}.jogTouch"
-    xc.kv["midino"] = "0x36"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter touch", i + 1, "enable on touch / disable on release"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-
-    xc.kv["midino"] = "0x67"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4",
-            "Jog Platter touch scratch / pitch bend",
-            i + 1,
-            "enable on touch / disable on release high speed",
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
+    # Both touch midinos route to the same Component inputTouch handler.
+    xc.kv["key"] = f"{prefix}.jogTouchInput"
+    for midino, label in [("0x36", "touch low speed"), ("0x67", "touch high speed")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D4", "Jog Platter " + label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
     xc.comment(il, "control", "<!-- jog dial end -->")
 

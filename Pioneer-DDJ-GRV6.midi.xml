@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:42</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:51</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -243,97 +243,97 @@
             </control>
         <!-- jog dial start -->
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 1 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 2 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 3 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 4 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 1 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 2 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 3 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 4 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 1 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 2 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 3 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 4 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
@@ -371,65 +371,65 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 1 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x90</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 2 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x91</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 3 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x92</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 4 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x93</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 1 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x90</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 2 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x91</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 3 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x92</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 4 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x93</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>

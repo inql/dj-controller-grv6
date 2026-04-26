@@ -157,6 +157,52 @@ PioneerDDJGRV6.CueButton.prototype.shift = function() {
     this.inKey = "start_play";
 };
 
+// Jog wheel Component. Extends JogWheelBasic with:
+//   - Corrected inValueScale (our hardware: >64 = forward, <64 = backward)
+//   - Loop adjust mode (wheel moves loop start/end instead of scratch/bend)
+//   - inputTouch skips scratch enable while loop adjust is active
+PioneerDDJGRV6.DDJJogWheel = function(options) {
+    components.JogWheelBasic.call(this, options);
+};
+PioneerDDJGRV6.DDJJogWheel.prototype = Object.create(components.JogWheelBasic.prototype);
+PioneerDDJGRV6.DDJJogWheel.prototype.constructor = PioneerDDJGRV6.DDJJogWheel;
+
+// Hardware sends >64 for clockwise (forward); JogWheelBasic default is inverted.
+PioneerDDJGRV6.DDJJogWheel.prototype.inValueScale = function(value) {
+    return value - 64;
+};
+
+PioneerDDJGRV6.DDJJogWheel.prototype.inputWheel = function(channel, _control, value) {
+    var delta = this.inValueScale(value);
+    var loopEnabled = engine.getValue(this.group, "loop_enabled");
+    if (loopEnabled > 0) {
+        if (PioneerDDJGRV6.loopAdjustIn[channel]) {
+            engine.setValue(this.group, "loop_start_position",
+                delta * PioneerDDJGRV6.loopAdjustMultiply +
+                engine.getValue(this.group, "loop_start_position"));
+            return;
+        }
+        if (PioneerDDJGRV6.loopAdjustOut[channel]) {
+            engine.setValue(this.group, "loop_end_position",
+                delta * PioneerDDJGRV6.loopAdjustMultiply +
+                engine.getValue(this.group, "loop_end_position"));
+            return;
+        }
+    }
+    if (engine.isScratching(this.deck)) {
+        engine.scratchTick(this.deck, delta);
+    } else {
+        this.inSetValue(delta * PioneerDDJGRV6.bendScale);
+    }
+};
+
+PioneerDDJGRV6.DDJJogWheel.prototype.inputTouch = function(channel, control, value, status, group) {
+    if (PioneerDDJGRV6.loopAdjustIn[channel] || PioneerDDJGRV6.loopAdjustOut[channel]) {
+        return;
+    }
+    components.JogWheelBasic.prototype.inputTouch.call(this, channel, control, value, status, group);
+};
+
 // Deck class: wires up play, cue, and sync buttons as Components
 PioneerDDJGRV6.DDJDeck = function(deckNumber) {
     components.Deck.call(this, deckNumber);
@@ -179,6 +225,14 @@ PioneerDDJGRV6.DDJDeck = function(deckNumber) {
         sendShifted: true,
         shiftControl: true,
         shiftOffset: 4,  // also updates LED at 0x5C (shift-state alias)
+    });
+
+    this.jogWheel = new PioneerDDJGRV6.DDJJogWheel({
+        deck: deckNumber,
+        wheelResolution: 720,
+        alpha: PioneerDDJGRV6.alpha,
+        beta: PioneerDDJGRV6.beta,
+        group: this.currentDeck,
     });
 };
 PioneerDDJGRV6.DDJDeck.prototype = Object.create(components.Deck.prototype);
@@ -513,38 +567,6 @@ PioneerDDJGRV6.loopToggle = function (value, group, control) {
 // Jog wheels
 //
 
-PioneerDDJGRV6.jogTurn = function (channel, _control, value, _status, group) {
-  const deckNum = channel + 1;
-  // wheel center at 64; <64 rew >64 fwd
-  var newVal = value - 64;
-
-  // loop_in / out adjust
-  const loopEnabled = engine.getValue(group, "loop_enabled");
-  if (loopEnabled > 0) {
-    if (PioneerDDJGRV6.loopAdjustIn[channel]) {
-      newVal =
-        newVal * PioneerDDJGRV6.loopAdjustMultiply +
-        engine.getValue(group, "loop_start_position");
-      engine.setValue(group, "loop_start_position", newVal);
-      return;
-    }
-    if (PioneerDDJGRV6.loopAdjustOut[channel]) {
-      newVal =
-        newVal * PioneerDDJGRV6.loopAdjustMultiply +
-        engine.getValue(group, "loop_end_position");
-      engine.setValue(group, "loop_end_position", newVal);
-      return;
-    }
-  }
-
-  if (engine.isScratching(deckNum)) {
-    engine.scratchTick(deckNum, newVal);
-  } else {
-    // fallback
-    engine.setValue(group, "jog", newVal * this.bendScale);
-  }
-};
-
 PioneerDDJGRV6.jogSearch = function (
   _channel,
   _control,
@@ -554,24 +576,6 @@ PioneerDDJGRV6.jogSearch = function (
 ) {
   const newVal = (value - 64) * PioneerDDJGRV6.fastSeekScale;
   engine.setValue(group, "jog", newVal);
-};
-
-PioneerDDJGRV6.jogTouch = function (channel, _control, value) {
-  const deckNum = channel + 1;
-
-  // skip while adjusting the loop points
-  if (
-    PioneerDDJGRV6.loopAdjustIn[channel] ||
-    PioneerDDJGRV6.loopAdjustOut[channel]
-  ) {
-    return;
-  }
-
-  if (value !== 0 && this.vinylMode) {
-    engine.scratchEnable(deckNum, 720, 33 + 1 / 3, this.alpha, this.beta);
-  } else {
-    engine.scratchDisable(deckNum);
-  }
 };
 
 //
@@ -607,6 +611,14 @@ PioneerDDJGRV6.cueButtonInput = function (channel, control, value, status, group
 
 PioneerDDJGRV6.syncButtonInput = function (channel, control, value, status, group) {
   PioneerDDJGRV6.decks[channel].syncButton.input(channel, control, value, status, group);
+};
+
+PioneerDDJGRV6.jogWheelInput = function (channel, control, value, status, group) {
+  PioneerDDJGRV6.decks[channel].jogWheel.inputWheel(channel, control, value, status, group);
+};
+
+PioneerDDJGRV6.jogTouchInput = function (channel, control, value, status, group) {
+  PioneerDDJGRV6.decks[channel].jogWheel.inputTouch(channel, control, value, status, group);
 };
 
 //
