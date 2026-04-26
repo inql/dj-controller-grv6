@@ -17,42 +17,9 @@ PioneerDDJGRV6.lights = {
   },
   decks: [],
 };
-// The F5 rotation knob returns one of these mapping.
-// This is an observation by experimenting with the knob.
-// see fxSelectAbsolute()
-PioneerDDJGRV6.fxTable = [
-  0.038, // Pos 0
-  0.115, // Pos 1
-  0.192, // Pos 2
-  0.269, // Pos 3
-  0.346, // Pos 4
-  0.423, // Pos 5
-  0.5, // Pos 6
-  0.577, // Pos 7
-  0.654, // Pos 8
-  0.731, // Pos 9
-  0.808, // Pos 10
-  0.885, // Pos 11
-  0.962, // Pos 12
-];
-
-// Mapping: hardware position -> internal Mixxx effect ID
-// see fxSelectAbsolute()
-PioneerDDJGRV6.effectIdTable = [
-  "org.mixxx.effects.autopan", // Pos 0:  AUTOPAN
-  "org.mixxx.effects.tremolo", // Pos 1:  TREMOLO
-  "org.mixxx.effects.reverb", // Pos 2:  REVERB
-  "org.mixxx.effects.pitchshift", // Pos 3:  PITCH SHIFT
-  "org.mixxx.effects.parametriceq", // Pos 4:  PARAM EQ
-  "org.mixxx.effects.metronome", // Pos 5:  METRONOME
-  "org.mixxx.effects.loudnesscontour", // Pos 6:  LOUDNESS
-  "org.mixxx.effects.glitch", // Pos 7:  GLITCH
-  "org.mixxx.effects.biquadfullkilllowpassfilter", // Pos 8: FILTER
-  "org.mixxx.effects.distortedflanger", // Pos 9:  DISTORTION
-  "org.mixxx.effects.biquadfullkillhighpassfilter", // Pos 10: HPF
-  "org.mixxx.effects.bitcrusher", // Pos 11: BITCRUSHER
-  "org.mixxx.effects.echo", // Pos 12: ECHO
-];
+// Tracks which effect-list position slot 1 is currently on.
+// -1 = unknown; first F5 press will reset to position 0 before navigating.
+PioneerDDJGRV6.currentFxPos = -1;
 
 // Global object for loop timers
 PioneerDDJGRV6.loopTimers = {};
@@ -306,11 +273,6 @@ PioneerDDJGRV6.initFx = function () {
   var unit = "[EffectRack1_EffectUnit1]";
 
   engine.setValue("[EffectRack1_EffectUnit1]", "group_[Channel1]_enable", 1);
-  engine.setValue(
-    "[EffectRack1_EffectUnit1_Effect1]",
-    "effect_selector",
-    0.115,
-  );
   engine.setValue("[EffectRack1_EffectUnit1_Effect1]", "enabled", 1);
 
   console.log("Pioneer DDJ-GRV6: initFx end");
@@ -755,61 +717,29 @@ PioneerDDJGRV6.jogWheelLED = function (value, group, control) {
   }
 };
 
-// F5: pick the effect
-// FIXME: doesn't work
-PioneerDDJGRV6.fxSelectAbsolute = function (
-  channel,
-  control,
-  value,
-  status,
-  group,
-) {
-  console.log(
-    "PioneerDDJGRV6.fxSelectAbsolute(" +
-      channel +
-      ", " +
-      control +
-      ", " +
-      value +
-      ", " +
-      status +
-      ", " +
-      group +
-      ") F5",
-  );
-  // Only react on button press (127), not on release (0)
+// F5: navigate to the selected effect position using next_effect/prev_effect cycling.
+// Hardware sends one note per knob detent; control - 0x20 gives the 0-based position.
+PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, group) {
   if (value !== 0x7f) return;
 
-  var idx = control - 0x20;
-  var effectId = PioneerDDJGRV6.effectIdTable[idx];
-  if (effectId) {
-    // Write all paths out in full to avoid typos
-    var slot1 = "[EffectRack1_EffectUnit1_Effect1]";
-    var slot2 = "[EffectRack1_EffectUnit1_Effect2]";
-    var slot3 = "[EffectRack1_EffectUnit1_Effect3]";
-    var unit = "[EffectRack1_EffectUnit1]";
+  var targetPos = control - 0x20;
+  var slot1 = "[EffectRack1_EffectUnit1_Effect1]";
 
-    // 1. Disable other effect slots
-    engine.setValue(slot2, "enabled", 0);
-    engine.setValue(slot3, "enabled", 0);
-
-    // 2. Load effect (using string effect ID)
-    //engine.setParameter(slot1, "load_effect", effectId);
-    engine.setValue(slot1, "effect_selector", effectId);
-
-    // 3. Enable the slot
-    engine.setValue(slot1, "enabled", 1);
-    engine.setValue(slot1, "meta", 0.5);
-    engine.setValue(unit, "group_[Channel1]_enable", 1);
-
-    console.log(
-      "PioneerDDJGRV6.fxSelectAbsolute OK: pos " + idx + " loads: " + effectId,
-    );
-  } else {
-    console.log(
-      "PioneerDDJGRV6.fxSelectAbsolute: no effect ID found for index " + idx,
-    );
+  if (PioneerDDJGRV6.currentFxPos === -1) {
+    // Unknown position: step back far enough to guarantee we reach the start.
+    for (var i = 0; i < 30; i++) {
+      engine.setValue(slot1, "prev_effect", 1);
+    }
+    PioneerDDJGRV6.currentFxPos = 0;
   }
+
+  var delta = targetPos - PioneerDDJGRV6.currentFxPos;
+  var key = delta > 0 ? "next_effect" : "prev_effect";
+  var steps = Math.abs(delta);
+  for (var i = 0; i < steps; i++) {
+    engine.setValue(slot1, key, 1);
+  }
+  PioneerDDJGRV6.currentFxPos = targetPos;
 };
 
 // F6: route the Beat FX unit to a channel, master, or all samplers.
@@ -976,26 +906,3 @@ PioneerDDJGRV6.shutdown = function () {
   });
 };
 
-// just for debugging
-
-PioneerDDJGRV6.clickCount = 0;
-
-PioneerDDJGRV6.scanEffects = function (channel, control, value, status, group) {
-  if (value === 0) return;
-
-  var slot1 = "[EffectRack1_EffectUnit1_Effect1]";
-
-  if (control === 0x21) {
-    console.log("--- RESET ---");
-    for (var i = 0; i < 20; i++) engine.setValue(slot1, "prev_effect", 1);
-    PioneerDDJGRV6.clickCount = 0;
-    return;
-  }
-
-  engine.setValue(slot1, "next_effect", 1);
-  PioneerDDJGRV6.clickCount++;
-
-  console.log("--- GRV6 FX search ---");
-  console.log("clicks since start: " + PioneerDDJGRV6.clickCount);
-  console.log("----------------------");
-};
