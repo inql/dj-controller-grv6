@@ -726,11 +726,10 @@ PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, gro
   var slot1 = "[EffectRack1_EffectUnit1_Effect1]";
 
   if (PioneerDDJGRV6.currentFxPos === -1) {
-    // Unknown position: step back far enough to guarantee we reach the start.
-    for (var i = 0; i < 30; i++) {
-      engine.setValue(slot1, "prev_effect", 1);
-    }
-    PioneerDDJGRV6.currentFxPos = 0;
+    // First touch: anchor to whatever effect is currently loaded, no navigation.
+    // prev_effect wraps around so a "reset to 0" approach is unreliable.
+    PioneerDDJGRV6.currentFxPos = targetPos;
+    return;
   }
 
   var delta = targetPos - PioneerDDJGRV6.currentFxPos;
