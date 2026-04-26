@@ -306,7 +306,89 @@ def section_deck(xc, num_decks):
             xc.kv["status"] = hexfmt(int("0x90", 16) + i)
             xc.print(il, "control", entries)
 
-    # xc.kv['description'] = 'Channelfader - slider'
+    # MASTER TEMPO (Key Lock) — 0x1A; TEMPO RANGE (shift) — 0x60
+    xc.kv["key"] = "keylock"
+    xc.kv["midino"] = "0x1A"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-TEMPO", "MASTER TEMPO key lock", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+        xc.print(il, "output", entries + ["on", "minimum"])
+
+    xc.kv["key"] = f"{prefix}.tempoRangeButton"
+    xc.kv["midino"] = "0x60"
+    xc.kv["options"] = "<Script-Binding/>"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-TEMPO", "TEMPO RANGE cycle", i + 1, "shift")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    # QUANTIZE — 0x35
+    xc.kv["key"] = "quantize"
+    xc.kv["midino"] = "0x35"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-QUANTIZE", "QUANTIZE", i + 1, "toggle")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+        xc.print(il, "output", entries + ["on", "minimum"])
+
+    # SLIP — 0x40; VINYL (shift 0x17) not mapped — hardware switches jog MIDI note natively
+    xc.kv["key"] = "slip_enabled"
+    xc.kv["midino"] = "0x40"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-SLIP", "SLIP", i + 1, "toggle")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+        xc.print(il, "output", entries + ["on", "minimum"])
+
+    # CALL ◄ loop ÷2 (0x51) / CALL ► loop ×2 (0x53)
+    xc.kv["key"] = "loop_halve"
+    xc.kv["midino"] = "0x51"
+    xc.kv["options"] = "<Normal/>"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-CALL", "CALL left loop /2", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    xc.kv["key"] = "loop_double"
+    xc.kv["midino"] = "0x53"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-CALL", "CALL right loop x2", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    # KEY SYNC (0x65) / KEY RESET — shift+KEY SYNC (0x64)
+    xc.kv["key"] = "sync_key"
+    xc.kv["midino"] = "0x65"
+    xc.kv["options"] = "<Normal/>"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-KEY", "KEY SYNC", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    xc.kv["key"] = "reset_key"
+    xc.kv["midino"] = "0x64"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-KEY", "KEY RESET", i + 1, "shift")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
 
 
 def section_mixer(xc, num_decks):

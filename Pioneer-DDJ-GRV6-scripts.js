@@ -600,6 +600,21 @@ PioneerDDJGRV6.jogWheelLED = function (value, group) {
   }
 };
 
+// Shift+MASTER TEMPO: cycle through tempo range presets (6%, 10%, 16%, 25%).
+// Finds the current rateRange in the table and steps to the next entry.
+PioneerDDJGRV6.tempoRangeButton = function(channel, control, value, status, group) {
+    if (value !== 0x7f) return;
+    var ranges = PioneerDDJGRV6.tempoRanges;
+    var current = engine.getValue(group, "rateRange");
+    for (var i = 0; i < ranges.length; i++) {
+        if (Math.abs(ranges[i] - current) < 0.001) {
+            engine.setValue(group, "rateRange", ranges[(i + 1) % ranges.length]);
+            return;
+        }
+    }
+    engine.setValue(group, "rateRange", ranges[0]);
+};
+
 // F5: navigate to the selected effect position using next_effect/prev_effect cycling.
 // Hardware sends one note per knob detent; control - 0x20 gives the 0-based position.
 PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, group) {
