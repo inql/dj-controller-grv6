@@ -135,6 +135,18 @@ PioneerDDJGRV6.highResMSB = {
   "[Channel4]": {},
 };
 
+// Components JS deck class. Child components (buttons, pots, jog) will be
+// added to instances of this in later phases. For now it manages shift state.
+PioneerDDJGRV6.DDJDeck = function(deckNumber) {
+    components.Deck.call(this, deckNumber);
+};
+PioneerDDJGRV6.DDJDeck.prototype = Object.create(components.Deck.prototype);
+PioneerDDJGRV6.DDJDeck.prototype.constructor = PioneerDDJGRV6.DDJDeck;
+
+// One deck instance per hardware channel (index 0 = Channel1 .. index 3 = Channel4).
+// Populated in init() so that the components library is guaranteed to be loaded.
+PioneerDDJGRV6.decks = [];
+
 PioneerDDJGRV6.trackLoadedLED = function (value, group, _control) {
   midi.sendShortMsg(
     0x9f,
@@ -211,6 +223,11 @@ PioneerDDJGRV6.initFx = function () {
 
 PioneerDDJGRV6.init = function () {
   console.log("Pioneer DDJ-GRV6: init() starting...");
+
+  // Create Components JS deck instances (1-based deck numbers).
+  for (var di = 1; di <= 4; di++) {
+    PioneerDDJGRV6.decks[di - 1] = new PioneerDDJGRV6.DDJDeck(di);
+  }
 
   engine.softTakeover("[Channel1]", "rate", true);
   engine.softTakeover("[Channel2]", "rate", true);
@@ -604,6 +621,14 @@ PioneerDDJGRV6.shiftPressed = function (
   _group,
 ) {
   PioneerDDJGRV6.shiftButtonDown[channel] = value === 0x7f;
+  var deck = PioneerDDJGRV6.decks[channel];
+  if (deck) {
+    if (value === 0x7f) {
+      deck.shift();
+    } else {
+      deck.unshift();
+    }
+  }
 };
 
 //
@@ -963,8 +988,10 @@ PioneerDDJGRV6.playLEDHandler = function (value, group, _control) {
 };
 
 PioneerDDJGRV6.shutdown = function () {
-  // reset vumeter
   PioneerDDJGRV6.LightOff();
+  PioneerDDJGRV6.decks.forEach(function(deck) {
+    deck.shutdown();
+  });
 };
 
 // just for debugging

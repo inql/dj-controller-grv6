@@ -3,11 +3,12 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:13</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:20</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
         <scriptfiles>
+            <file filename="midi-components-0.0.js"/>
             <file filename="common-controller-scripts.js"/>
             <file functionprefix="PioneerDDJGRV6" filename="Pioneer-DDJ-GRV6-scripts.js"/>
         </scriptfiles>

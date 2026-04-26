@@ -70,6 +70,7 @@ def section_header():
     </info>
     <controller id="{controller_id}">
         <scriptfiles>
+            <file filename="midi-components-0.0.js"/>
             <file filename="common-controller-scripts.js"/>
             <file functionprefix="{prefix}" filename="{model}-scripts.js"/>
         </scriptfiles>
