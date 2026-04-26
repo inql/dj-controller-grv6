@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:20</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:30</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -116,130 +116,66 @@
             <control>
                 <description>D1 Play/Pause - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x90</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x91</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x92</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x93</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
-            </control>
-            <control>
-                <description>D1 shift Play/Pause - Deck 1 - reverse playback</description>
-                <group>[Channel1]</group>
-                <key>reverseroll</key>
-                <status>0x90</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D1 shift Play/Pause - Deck 2 - reverse playback</description>
-                <group>[Channel2]</group>
-                <key>reverseroll</key>
-                <status>0x91</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D1 shift Play/Pause - Deck 3 - reverse playback</description>
-                <group>[Channel3]</group>
-                <key>reverseroll</key>
-                <status>0x92</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D1 shift Play/Pause - Deck 4 - reverse playback</description>
-                <group>[Channel4]</group>
-                <key>reverseroll</key>
-                <status>0x93</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D2 set/call cue, back cue - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x90</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D2 set/call cue, back cue - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x91</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D2 set/call cue, back cue - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x92</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D2 set/call cue, back cue - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x93</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D2 jump to track start - Deck 1 - normal</description>
-                <group>[Channel1]</group>
-                <key>start_play</key>
-                <status>0x90</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D2 jump to track start - Deck 2 - normal</description>
-                <group>[Channel2]</group>
-                <key>start_play</key>
-                <status>0x91</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D2 jump to track start - Deck 3 - normal</description>
-                <group>[Channel3]</group>
-                <key>start_play</key>
-                <status>0x92</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-            </control>
-            <control>
-                <description>D2 jump to track start - Deck 4 - normal</description>
-                <group>[Channel4]</group>
-                <key>start_play</key>
-                <status>0x93</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
         <!-- jog dial start -->
             <control>
@@ -694,65 +630,65 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 1 - beat sync</description>
+                <description>D19 Deck - Deck 1 - beat sync</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x90</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 2 - beat sync</description>
+                <description>D19 Deck - Deck 2 - beat sync</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x91</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 3 - beat sync</description>
+                <description>D19 Deck - Deck 3 - beat sync</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x92</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 4 - beat sync</description>
+                <description>D19 Deck - Deck 4 - beat sync</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x93</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 1 - beat sync off</description>
+                <description>D19 Deck - Deck 1 - beat sync (shift LED)</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x90</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 2 - beat sync off</description>
+                <description>D19 Deck - Deck 2 - beat sync (shift LED)</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x91</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 3 - beat sync off</description>
+                <description>D19 Deck - Deck 3 - beat sync (shift LED)</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x92</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 4 - beat sync off</description>
+                <description>D19 Deck - Deck 4 - beat sync (shift LED)</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x93</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
@@ -1236,206 +1172,6 @@
             </control>
         </controls>
         <outputs>
-            <output>
-                <description>D1 shift Play/Pause - Deck 1 - reverse playback</description>
-                <group>[Channel1]</group>
-                <key>reverseroll</key>
-                <status>0x90</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 2 - reverse playback</description>
-                <group>[Channel2]</group>
-                <key>reverseroll</key>
-                <status>0x91</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 3 - reverse playback</description>
-                <group>[Channel3]</group>
-                <key>reverseroll</key>
-                <status>0x92</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 4 - reverse playback</description>
-                <group>[Channel4]</group>
-                <key>reverseroll</key>
-                <status>0x93</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 1 - normal</description>
-                <group>[Channel1]</group>
-                <key>cue_indicator</key>
-                <status>0x90</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 2 - normal</description>
-                <group>[Channel2]</group>
-                <key>cue_indicator</key>
-                <status>0x91</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 3 - normal</description>
-                <group>[Channel3]</group>
-                <key>cue_indicator</key>
-                <status>0x92</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 4 - normal</description>
-                <group>[Channel4]</group>
-                <key>cue_indicator</key>
-                <status>0x93</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 1 - normal</description>
-                <group>[Channel1]</group>
-                <key>start_play</key>
-                <status>0x90</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 2 - normal</description>
-                <group>[Channel2]</group>
-                <key>start_play</key>
-                <status>0x91</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 3 - normal</description>
-                <group>[Channel3]</group>
-                <key>start_play</key>
-                <status>0x92</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 4 - normal</description>
-                <group>[Channel4]</group>
-                <key>start_play</key>
-                <status>0x93</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 1 - beat sync</description>
-                <group>[Channel1]</group>
-                <key>sync_enabled</key>
-                <status>0x90</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 2 - beat sync</description>
-                <group>[Channel2]</group>
-                <key>sync_enabled</key>
-                <status>0x91</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 3 - beat sync</description>
-                <group>[Channel3]</group>
-                <key>sync_enabled</key>
-                <status>0x92</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 4 - beat sync</description>
-                <group>[Channel4]</group>
-                <key>sync_enabled</key>
-                <status>0x93</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 1 - beat sync off</description>
-                <group>[Channel1]</group>
-                <key>sync_enabled</key>
-                <status>0x90</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 2 - beat sync off</description>
-                <group>[Channel2]</group>
-                <key>sync_enabled</key>
-                <status>0x91</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 3 - beat sync off</description>
-                <group>[Channel3]</group>
-                <key>sync_enabled</key>
-                <status>0x92</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 4 - beat sync off</description>
-                <group>[Channel4]</group>
-                <key>sync_enabled</key>
-                <status>0x93</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
             <output>
                 <description>M7 CH CUE - Deck 1 - normal</description>
                 <group>[Channel1]</group>

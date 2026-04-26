@@ -54,9 +54,6 @@ PioneerDDJGRV6.effectIdTable = [
   "org.mixxx.effects.echo", // Pos 12: ECHO
 ];
 
-// see beatSyncHandler()
-PioneerDDJGRV6.syncTimers = {};
-//
 // Global object for loop timers
 PioneerDDJGRV6.loopTimers = {};
 
@@ -135,10 +132,54 @@ PioneerDDJGRV6.highResMSB = {
   "[Channel4]": {},
 };
 
-// Components JS deck class. Child components (buttons, pots, jog) will be
-// added to instances of this in later phases. For now it manages shift state.
+// Play button: shift action is reverseroll (momentary push), not reverse (toggle)
+PioneerDDJGRV6.PlayButton = function(options) {
+    components.PlayButton.call(this, options);
+};
+PioneerDDJGRV6.PlayButton.prototype = Object.create(components.PlayButton.prototype);
+PioneerDDJGRV6.PlayButton.prototype.constructor = PioneerDDJGRV6.PlayButton;
+PioneerDDJGRV6.PlayButton.prototype.shift = function() {
+    this.inKey = "reverseroll";
+    this.type = components.Button.prototype.types.push;
+};
+PioneerDDJGRV6.PlayButton.prototype.unshift = function() {
+    this.inKey = "play";
+    this.type = components.Button.prototype.types.toggle;
+};
+
+// Cue button: shift action is start_play (not start_stop)
+PioneerDDJGRV6.CueButton = function(options) {
+    components.CueButton.call(this, options);
+};
+PioneerDDJGRV6.CueButton.prototype = Object.create(components.CueButton.prototype);
+PioneerDDJGRV6.CueButton.prototype.constructor = PioneerDDJGRV6.CueButton;
+PioneerDDJGRV6.CueButton.prototype.shift = function() {
+    this.inKey = "start_play";
+};
+
+// Deck class: wires up play, cue, and sync buttons as Components
 PioneerDDJGRV6.DDJDeck = function(deckNumber) {
     components.Deck.call(this, deckNumber);
+    var ch = deckNumber - 1;
+    var st = 0x90 + ch;
+
+    this.playButton = new PioneerDDJGRV6.PlayButton({
+        midi: [st, 0x0B],
+        group: this.currentDeck,
+    });
+
+    this.cueButton = new PioneerDDJGRV6.CueButton({
+        midi: [st, 0x0C],
+        group: this.currentDeck,
+    });
+
+    this.syncButton = new components.SyncButton({
+        midi: [st, 0x58],
+        group: this.currentDeck,
+        sendShifted: true,
+        shiftControl: true,
+        shiftOffset: 4,  // also updates LED at 0x5C (shift-state alias)
+    });
 };
 PioneerDDJGRV6.DDJDeck.prototype = Object.create(components.Deck.prototype);
 PioneerDDJGRV6.DDJDeck.prototype.constructor = PioneerDDJGRV6.DDJDeck;
@@ -261,11 +302,6 @@ PioneerDDJGRV6.init = function () {
     // Rate & LEDs
     engine.softTakeover(group, "rate", true);
     engine.makeConnection(group, "track_loaded", PioneerDDJGRV6.trackLoadedLED);
-    engine.makeConnection(
-      group,
-      "play_indicator",
-      PioneerDDJGRV6.playLEDHandler,
-    );
     engine.makeConnection(group, "playposition", PioneerDDJGRV6.jogWheelLED);
     engine.makeConnection(group, "loop_enabled", PioneerDDJGRV6.loopToggle);
 
@@ -275,9 +311,7 @@ PioneerDDJGRV6.init = function () {
     midi.sendShortMsg(0xb0 + deckIdx, 0x0c, 0x7f); // Alt Brightness
 
     // enforce initial-Status
-    engine.trigger(group, "play_indicator");
     engine.trigger(group, "playposition");
-    engine.trigger(group, "cue_default");
     engine.trigger(group, "vu_meter");
   }
 
@@ -475,74 +509,6 @@ PioneerDDJGRV6.loopToggle = function (value, group, control) {
   }
 };
 
-/**
- * TODO: finish the implementation....
- * Handler for the BEAT SYNC button (D19)
- * - Short press: one-shot beat sync, or toggle off if sync lock is active
- * - Long press: enable sync lock (permanent)
- */
-PioneerDDJGRV6.beatSyncHandler = function (
-  channel,
-  control,
-  value,
-  status,
-  group,
-) {
-  console.log(
-    "PioneerDDJGRV6.beatSyncHandler(" +
-      channel +
-      ", " +
-      control +
-      ", " +
-      value +
-      ", " +
-      status +
-      ", " +
-      group +
-      ") F5",
-  );
-  var syncNote = 0x58; // D19 note per MIDI documentation
-
-  var deckNum = parseInt(group.substring(8, 9)) - 1;
-  var ledStatus = 0x90 + deckNum;
-
-  if (value > 0) {
-    PioneerDDJGRV6.syncTimers[group] = engine.beginTimer(
-      300,
-      function () {
-        // Executed after 300ms hold = long press
-        engine.setValue(group, "sync_enabled", 1);
-        PioneerDDJGRV6.syncTimers[group] = 0; // clear timer reference
-
-        midi.sendShortMsg(ledStatus, syncNote, 0x7f);
-      },
-      true,
-    );
-  } else {
-    // --- Button released ---
-    if (PioneerDDJGRV6.syncTimers[group]) {
-      engine.stopTimer(PioneerDDJGRV6.syncTimers[group]);
-      PioneerDDJGRV6.syncTimers[group] = 0;
-
-      if (engine.getValue(group, "sync_enabled")) {
-        engine.setValue(group, "sync_enabled", 0);
-        midi.sendShortMsg(ledStatus, syncNote, 0x00);
-      } else {
-        engine.setValue(group, "beatsync", 1);
-        engine.beginTimer(
-          50,
-          function () {
-            engine.setValue(group, "beatsync", 0);
-          },
-          true,
-        );
-
-        midi.sendShortMsg(ledStatus, syncNote, 0x00);
-      }
-    }
-  }
-};
-
 //
 // Jog wheels
 //
@@ -629,6 +595,18 @@ PioneerDDJGRV6.shiftPressed = function (
       deck.unshift();
     }
   }
+};
+
+PioneerDDJGRV6.playButtonInput = function (channel, control, value, status, group) {
+  PioneerDDJGRV6.decks[channel].playButton.input(channel, control, value, status, group);
+};
+
+PioneerDDJGRV6.cueButtonInput = function (channel, control, value, status, group) {
+  PioneerDDJGRV6.decks[channel].cueButton.input(channel, control, value, status, group);
+};
+
+PioneerDDJGRV6.syncButtonInput = function (channel, control, value, status, group) {
+  PioneerDDJGRV6.decks[channel].syncButton.input(channel, control, value, status, group);
 };
 
 //
@@ -977,14 +955,6 @@ PioneerDDJGRV6.levelDepthDirect = function (
         engine.setValue(slot, "enabled", 1);
     }
   }
-};
-
-// Handler for the play/pause LED.
-// Connected to play_indicator (not play) so blinking behaviour respects
-// the user's cue mode preference set in Mixxx preferences.
-PioneerDDJGRV6.playLEDHandler = function (value, group, _control) {
-  var deckNum = parseInt(group.substring(8, 9)) - 1;
-  midi.sendShortMsg(0x90 + deckNum, 0x0b, value ? 0x7f : 0x00);
 };
 
 PioneerDDJGRV6.shutdown = function () {
