@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:51</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:56</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -872,7 +872,7 @@
                 <key>parameter3</key>
                 <status>0xB0</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 2 - normal</description>
@@ -880,7 +880,7 @@
                 <key>parameter3</key>
                 <status>0xB1</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 3 - normal</description>
@@ -888,7 +888,7 @@
                 <key>parameter3</key>
                 <status>0xB2</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 4 - normal</description>
@@ -896,7 +896,7 @@
                 <key>parameter3</key>
                 <status>0xB3</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 1 - normal</description>
@@ -904,7 +904,7 @@
                 <key>parameter2</key>
                 <status>0xB0</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 2 - normal</description>
@@ -912,7 +912,7 @@
                 <key>parameter2</key>
                 <status>0xB1</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 3 - normal</description>
@@ -920,7 +920,7 @@
                 <key>parameter2</key>
                 <status>0xB2</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 4 - normal</description>
@@ -928,39 +928,39 @@
                 <key>parameter2</key>
                 <status>0xB3</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 1 - normal</description>
+                <description>M6 EQ Lo - Deck 1 - normal</description>
                 <group>[EqualizerRack1_[Channel1]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB0</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 2 - normal</description>
+                <description>M6 EQ Lo - Deck 2 - normal</description>
                 <group>[EqualizerRack1_[Channel2]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB1</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 3 - normal</description>
+                <description>M6 EQ Lo - Deck 3 - normal</description>
                 <group>[EqualizerRack1_[Channel3]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB2</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 4 - normal</description>
+                <description>M6 EQ Lo - Deck 4 - normal</description>
                 <group>[EqualizerRack1_[Channel4]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB3</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M12 HEADPHONES MIXING - rotate - Monitor Balance</description>

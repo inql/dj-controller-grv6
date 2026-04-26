@@ -363,7 +363,7 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter3"
     for i in range(num_decks):
         xc.kv["midino"] = "0x07"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
         xc.kv["description"] = gen_description("M4", "EQ Hi", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
@@ -372,7 +372,7 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter2"
     for i in range(num_decks):
         xc.kv["midino"] = "0x0B"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
         xc.kv["description"] = gen_description("M5", "EQ Mid", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
@@ -381,9 +381,9 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter1"
     for i in range(num_decks):
         xc.kv["midino"] = "0x0F"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
-        xc.kv["description"] = gen_description("M5", "EQ Mid", i + 1, "normal")
+        xc.kv["description"] = gen_description("M6", "EQ Lo", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
         xc.print(il, "control", entries)
 
