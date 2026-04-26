@@ -453,6 +453,39 @@ def section_mixer(xc, num_decks):
     xc.print(il, "control", entries)
 
 
+def section_pads(xc, num_decks):
+    il = 2
+    xc.comment(il, "control", "<!--")
+    xc.comment(il, "control", "**")
+    xc.comment(il, "control", "** Performance pads: Hot Cue, Beat Jump, Sampler")
+    xc.comment(il, "control", "**  Deck 1: status 0x97 (normal) / 0x98 (shift)")
+    xc.comment(il, "control", "**  Deck 2: status 0x99 (normal) / 0x9A (shift)")
+    xc.comment(il, "control", "**  Decks 3/4: MIDI not yet confirmed, skipped")
+    xc.comment(il, "control", "-->")
+
+    entries = ["description", "group", "key", "status", "midino", "options"]
+    xc.kv["options"] = "<Script-Binding/>"
+
+    pad_modes = [
+        ("Hot Cue",   f"{prefix}.hotcuePadInput",   0x00),
+        ("Beat Jump", f"{prefix}.beatjumpPadInput",  0x20),
+        ("Sampler",   f"{prefix}.samplerPadInput",   0x30),
+    ]
+    # (deck_num, normal_status, shift_status)
+    pad_decks = [(1, 0x97, 0x98), (2, 0x99, 0x9A)]
+
+    for mode_label, key_fn, note_base in pad_modes:
+        xc.kv["key"] = key_fn
+        for deck_num, st_norm, st_shift in pad_decks:
+            xc.kv["group"] = f"[Channel{deck_num}]"
+            for st, shift_label in [(st_norm, "normal"), (st_shift, "shift")]:
+                xc.kv["status"] = hexfmt(st)
+                for pad in range(8):
+                    xc.kv["description"] = f"{mode_label} pad {pad + 1} - Deck {deck_num} - {shift_label}"
+                    xc.kv["midino"] = hexfmt(note_base + pad)
+                    xc.print(il, "control", entries)
+
+
 def main():
     xc = XmlConfig()
     num_decks = 4
@@ -460,6 +493,7 @@ def main():
     section_browsing(xc, num_decks)
     section_deck(xc, num_decks)
     section_mixer(xc, num_decks)
+    section_pads(xc, num_decks)
 
     section_header()
     xc.print_section(2, "control")

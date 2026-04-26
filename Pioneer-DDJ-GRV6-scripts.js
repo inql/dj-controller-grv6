@@ -134,7 +134,21 @@ PioneerDDJGRV6.DDJJogWheel.prototype.inputTouch = function(channel, control, val
     components.JogWheelBasic.prototype.inputTouch.call(this, channel, control, value, status, group);
 };
 
-// Deck class: wires up play, cue, sync, and jog wheel as Components
+// Momentary beat-jump button: triggers a signed-beat jump on press.
+// No LED state to track — beatjump is a fire-and-forget action.
+PioneerDDJGRV6.BeatJumpButton = function(options) {
+    this.jumpSize = options.jumpSize;
+    components.Button.call(this, options);
+};
+PioneerDDJGRV6.BeatJumpButton.prototype = Object.create(components.Button.prototype);
+PioneerDDJGRV6.BeatJumpButton.prototype.constructor = PioneerDDJGRV6.BeatJumpButton;
+PioneerDDJGRV6.BeatJumpButton.prototype.input = function(channel, control, value, status, group) {
+    if (value === 0x7f) {
+        engine.setValue(this.group, "beatjump", this.jumpSize);
+    }
+};
+
+// Deck class: wires up play, cue, sync, jog wheel, and performance pads as Components
 PioneerDDJGRV6.DDJDeck = function(deckNumber) {
     components.Deck.call(this, deckNumber);
     var ch = deckNumber - 1;
@@ -165,6 +179,34 @@ PioneerDDJGRV6.DDJDeck = function(deckNumber) {
         beta: PioneerDDJGRV6.beta,
         group: this.currentDeck,
     });
+
+    // Performance pads — Deck 1: status 0x97 (normal) / 0x98 (shift)
+    //                     Deck 2: status 0x99 (normal) / 0x9A (shift)
+    //                     Decks 3/4: MIDI not yet confirmed
+    var padStatus = deckNumber === 1 ? 0x97 : deckNumber === 2 ? 0x99 : null;
+    var samplerBase = deckNumber === 1 ? 1 : deckNumber === 2 ? 9 : null;
+    if (padStatus !== null) {
+        this.hotcueButtons = [];
+        this.beatjumpButtons = [];
+        this.samplerButtons = [];
+        for (var pad = 0; pad < 8; pad++) {
+            this.hotcueButtons.push(new components.HotcueButton({
+                number: pad + 1,
+                midi: [padStatus, pad],
+                group: this.currentDeck,
+            }));
+            this.beatjumpButtons.push(new PioneerDDJGRV6.BeatJumpButton({
+                jumpSize: PioneerDDJGRV6.beatjumpSizeForPad[0x20 + pad],
+                midi: [padStatus, 0x20 + pad],
+                group: this.currentDeck,
+            }));
+            // SamplerButton sets this.group = "[SamplerN]" internally — do not pass group.
+            this.samplerButtons.push(new components.SamplerButton({
+                number: samplerBase + pad,
+                midi: [padStatus, 0x30 + pad],
+            }));
+        }
+    }
 };
 PioneerDDJGRV6.DDJDeck.prototype = Object.create(components.Deck.prototype);
 PioneerDDJGRV6.DDJDeck.prototype.constructor = PioneerDDJGRV6.DDJDeck;
@@ -238,17 +280,10 @@ PioneerDDJGRV6.init = function () {
   engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
   PioneerDDJGRV6.LightOff();
 
-  // Sampler setup
+  // Ensure enough sampler slots exist for all SamplerButton instances.
   const samplerCount = 16;
   if (engine.getValue("[App]", "num_samplers") < samplerCount) {
     engine.setValue("[App]", "num_samplers", samplerCount);
-  }
-  for (var i = 1; i <= samplerCount; i++) {
-    engine.makeConnection(
-      "[Sampler" + i + "]",
-      "play",
-      PioneerDDJGRV6.samplerPlayOutputCB,
-    );
   }
 
   for (var i = 1; i <= 4; i++) {
@@ -547,46 +582,6 @@ PioneerDDJGRV6.tempoSliderLSB = function (
   engine.setValue(group, "rate", 1 - fullValue / 0x2000);
 };
 
-PioneerDDJGRV6.samplerPlayOutputCB = function (value, group, _control) {
-  if (value === 1) {
-    const curPad = group.match(script.samplerRegEx)[1];
-    PioneerDDJGRV6.startSamplerBlink(
-      0x97 + (curPad > 8 ? 2 : 0),
-      0x30 + ((curPad > 8 ? curPad - 8 : curPad) - 1),
-      group,
-    );
-  }
-};
-
-PioneerDDJGRV6.startSamplerBlink = function (channel, control, group) {
-  var val = 0x7f;
-
-  PioneerDDJGRV6.stopSamplerBlink(channel, control);
-  PioneerDDJGRV6.timers[channel][control] = engine.beginTimer(250, () => {
-    val = 0x7f - val;
-
-    midi.sendShortMsg(channel, control, val);
-    midi.sendShortMsg(channel + 1, control, val); // also while SHIFT held
-
-    const isPlaying = engine.getValue(group, "play") === 1;
-
-    if (!isPlaying) {
-      PioneerDDJGRV6.stopSamplerBlink(channel, control);
-      midi.sendShortMsg(channel, control, 0x7f);
-      midi.sendShortMsg(channel + 1, control, 0x7f);
-    }
-  });
-};
-
-PioneerDDJGRV6.stopSamplerBlink = function (channel, control) {
-  PioneerDDJGRV6.timers[channel] = PioneerDDJGRV6.timers[channel] || {};
-
-  if (PioneerDDJGRV6.timers[channel][control] !== undefined) {
-    engine.stopTimer(PioneerDDJGRV6.timers[channel][control]);
-    PioneerDDJGRV6.timers[channel][control] = undefined;
-  }
-};
-
 PioneerDDJGRV6.lastJogPos = [-1, -1, -1, -1];
 
 PioneerDDJGRV6.jogWheelLED = function (value, group) {
@@ -681,6 +676,32 @@ PioneerDDJGRV6.fxChannelSelect = function (
   } else {
     engine.setParameter(group, "group_" + targetDeck + "_enable", 1);
   }
+};
+
+// Performance pad dispatchers: route to the correct deck's button by status byte.
+// Status 0x97/0x98 = Deck 1 (normal/shift); 0x99/0x9A = Deck 2 (normal/shift).
+PioneerDDJGRV6.hotcuePadInput = function(channel, control, value, status, group) {
+    var deckIdx = status <= 0x98 ? 0 : 1;
+    var deck = PioneerDDJGRV6.decks[deckIdx];
+    if (deck && deck.hotcueButtons) {
+        deck.hotcueButtons[control].input(channel, control, value, status, group);
+    }
+};
+
+PioneerDDJGRV6.beatjumpPadInput = function(channel, control, value, status, group) {
+    var deckIdx = status <= 0x98 ? 0 : 1;
+    var deck = PioneerDDJGRV6.decks[deckIdx];
+    if (deck && deck.beatjumpButtons) {
+        deck.beatjumpButtons[control - 0x20].input(channel, control, value, status, group);
+    }
+};
+
+PioneerDDJGRV6.samplerPadInput = function(channel, control, value, status, group) {
+    var deckIdx = status <= 0x98 ? 0 : 1;
+    var deck = PioneerDDJGRV6.decks[deckIdx];
+    if (deck && deck.samplerButtons) {
+        deck.samplerButtons[control - 0x30].input(channel, control, value, status, group);
+    }
 };
 
 PioneerDDJGRV6.updateFxLed = function (value) {
