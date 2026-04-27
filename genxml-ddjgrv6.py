@@ -70,6 +70,7 @@ def section_header():
     </info>
     <controller id="{controller_id}">
         <scriptfiles>
+            <file filename="midi-components-0.0.js"/>
             <file filename="common-controller-scripts.js"/>
             <file functionprefix="{prefix}" filename="{model}-scripts.js"/>
         </scriptfiles>
@@ -153,105 +154,45 @@ def section_deck(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0x90", 16) + i)
         xc.print(il, "control", entries)
 
-    # Play/Pause
-    xc.kv["key"] = "play"
-    xc.kv["midino"] = "0x0B"
-    xc.kv["options"] = "<Toggled/>"
-    xc.kv["on"] = "0x7F"
-    xc.kv["off"] = "0x00"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D1", "Play/Pause", i + 1, "normal")
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-        # for i in range(num_decks):
-        # xc.kv['group'] = f'[Channel{i+1}]'
-        # xc.kv['description'] = gen_description('D1', 'Play/Pause', i+1, 'normal')
-        # xc.kv['status'] = hexfmt(int("0x90",16)+i)
-        # xc.print(il, 'output', entries+['on', 'off'])
+    # Play/Pause (0x0B) and Shift+Play (0x47) — both handled by PlayButton Component.
+    # Hardware sends 0x0B normally, 0x47 when SHIFT is held. PlayButton checks the
+    # deck's shift state and uses reverseroll when shifted, play when unshifted.
+    xc.kv["key"] = f"{prefix}.playButtonInput"
+    xc.kv["options"] = "<Script-Binding/>"
+    for midino, label in [("0x0B", "Play/Pause"), ("0x47", "shift Play/Pause")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D1", label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
-    # reverse roll
-    xc.kv["key"] = "reverseroll"
-    xc.kv["midino"] = "0x47"
-    xc.kv["options"] = "<Normal/>"
-    xc.kv["minimum"] = "0.5"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D1", "shift Play/Pause", i + 1, "reverse playback"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D1", "shift Play/Pause", i + 1, "reverse playback"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "output", entries + ["on", "off"])
-
-    xc.kv["key"] = "cue_default"
-    xc.kv["midino"] = "0x0C"
-    xc.kv["options"] = "<Normal/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D2", "set/call cue, back cue", i + 1, "normal"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-        # LED must follow cue_indicator (respects user's cue mode), not cue_default
-        xc.kv["key"] = "cue_indicator"
-        xc.print(il, "output", entries + ["on", "off"])
-        xc.kv["key"] = "cue_default"  # restore for next iteration's control
-
-    xc.kv["key"] = "start_play"
-    xc.kv["midino"] = "0x48"
-    xc.kv["options"] = "<Normal/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D2", "jump to track start", i + 1, "normal"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D2", "jump to track start", i + 1, "normal"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "output", entries + ["on", "off"])
+    # CUE (0x0C) and Shift+CUE (0x48) — both handled by CueButton Component.
+    # Hardware sends 0x0C normally, 0x48 when SHIFT is held.
+    xc.kv["key"] = f"{prefix}.cueButtonInput"
+    xc.kv["options"] = "<Script-Binding/>"
+    for midino, label in [("0x0C", "set/call cue"), ("0x48", "shift+cue start_play")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D2", label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
     # turn the jog
     xc.comment(il, "control", "<!-- jog dial start -->")
-    xc.kv["key"] = f"{prefix}.jogTurn"
-    xc.kv["midino"] = "0x22"
+    # All three wheel midinos route to the same Component inputWheel handler.
+    xc.kv["key"] = f"{prefix}.jogWheelInput"
     xc.kv["options"] = "<Script-Binding/>"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter Vinyl mode ON", i + 1, "scratch"
-        )
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
+    for midino, label in [("0x22", "Vinyl mode ON scratch"), ("0x21", "pitch bend"), ("0x23", "Vinyl mode OFF pitch bend")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D4", "Jog Platter " + label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
+            xc.print(il, "control", entries)
 
-    xc.kv["midino"] = "0x21"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D4", "Jog Platter", i + 1, "pitch bend")
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
-
-    xc.kv["midino"] = "0x23"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter Vinyl mode OFF", i + 1, "pitch bend"
-        )
-        xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
-        xc.print(il, "control", entries)
-
+    # Shift+jog search stays as a raw function (different midino, different behavior)
     xc.kv["key"] = f"{prefix}.jogSearch"
     xc.kv["midino"] = "0x29"
     for i in range(num_decks):
@@ -260,27 +201,15 @@ def section_deck(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
         xc.print(il, "control", entries)
 
-    xc.kv["key"] = f"{prefix}.jogTouch"
-    xc.kv["midino"] = "0x36"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4", "Jog Platter touch", i + 1, "enable on touch / disable on release"
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
-
-    xc.kv["midino"] = "0x67"
-    for i in range(num_decks):
-        xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description(
-            "D4",
-            "Jog Platter touch scratch / pitch bend",
-            i + 1,
-            "enable on touch / disable on release high speed",
-        )
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.print(il, "control", entries)
+    # Both touch midinos route to the same Component inputTouch handler.
+    xc.kv["key"] = f"{prefix}.jogTouchInput"
+    for midino, label in [("0x36", "touch low speed"), ("0x67", "touch high speed")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D4", "Jog Platter " + label, i + 1, "normal")
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
 
     xc.comment(il, "control", "<!-- jog dial end -->")
 
@@ -365,30 +294,101 @@ def section_deck(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0x90", 16) + i)
         xc.print(il, "control", entries)
 
-    # beat sync
-    xc.kv["midino"] = "0x58"
+    # beat sync — both 0x58 (normal) and 0x5C (shift state LED alias)
+    # handled by SyncButton Component; LED output managed internally via sendShifted
+    xc.kv["key"] = f"{prefix}.syncButtonInput"
+    xc.kv["options"] = "<Script-Binding/>"
+    for midino, label in [("0x58", "beat sync"), ("0x5C", "beat sync (shift LED)")]:
+        xc.kv["midino"] = midino
+        for i in range(num_decks):
+            xc.kv["group"] = f"[Channel{i + 1}]"
+            xc.kv["description"] = gen_description("D19", "Deck", i + 1, label)
+            xc.kv["status"] = hexfmt(int("0x90", 16) + i)
+            xc.print(il, "control", entries)
+
+    # MASTER TEMPO (Key Lock) — 0x1A; TEMPO RANGE (shift) — 0x60
+    xc.kv["key"] = "keylock"
+    xc.kv["midino"] = "0x1A"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-TEMPO", "MASTER TEMPO key lock", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+        xc.print(il, "output", entries + ["on", "minimum"])
+
+    xc.kv["key"] = f"{prefix}.tempoRangeButton"
+    xc.kv["midino"] = "0x60"
     xc.kv["options"] = "<Script-Binding/>"
     for i in range(num_decks):
         xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D19", "Deck ", i + 1, "beat sync")
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.kv["key"] = f"{prefix}.beatSyncHandler"
+        xc.kv["description"] = gen_description("D-TEMPO", "TEMPO RANGE cycle", i + 1, "shift")
+        xc.kv["status"] = hexfmt(0x90 + i)
         xc.print(il, "control", entries)
-        xc.kv["key"] = "sync_enabled"
-        xc.print(il, "output", entries + ["on", "off"])
 
-    xc.kv["midino"] = "0x5C"
-    xc.kv["options"] = "<Script-Binding/>"
+    # QUANTIZE — 0x35
+    xc.kv["key"] = "quantize"
+    xc.kv["midino"] = "0x35"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
     for i in range(num_decks):
         xc.kv["group"] = f"[Channel{i + 1}]"
-        xc.kv["description"] = gen_description("D19", "Deck ", i + 1, "beat sync off")
-        xc.kv["status"] = hexfmt(int("0x90", 16) + i)
-        xc.kv["key"] = f"{prefix}.beatSyncHandler"
+        xc.kv["description"] = gen_description("D-QUANTIZE", "QUANTIZE", i + 1, "toggle")
+        xc.kv["status"] = hexfmt(0x90 + i)
         xc.print(il, "control", entries)
-        xc.kv["key"] = "sync_enabled"
-        xc.print(il, "output", entries + ["on", "off"])
+        xc.print(il, "output", entries + ["on", "minimum"])
 
-    # xc.kv['description'] = 'Channelfader - slider'
+    # SLIP — 0x40; VINYL (shift 0x17) not mapped — hardware switches jog MIDI note natively
+    xc.kv["key"] = "slip_enabled"
+    xc.kv["midino"] = "0x40"
+    xc.kv["options"] = "<Normal/>"
+    xc.kv["on"] = "0x7F"
+    xc.kv["minimum"] = "0.5"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-SLIP", "SLIP", i + 1, "toggle")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+        xc.print(il, "output", entries + ["on", "minimum"])
+
+    # CALL ◄ loop ÷2 (0x51) / CALL ► loop ×2 (0x53)
+    xc.kv["key"] = "loop_halve"
+    xc.kv["midino"] = "0x51"
+    xc.kv["options"] = "<Normal/>"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-CALL", "CALL left loop /2", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    xc.kv["key"] = "loop_double"
+    xc.kv["midino"] = "0x53"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-CALL", "CALL right loop x2", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    # KEY SYNC (0x65) / KEY RESET — shift+KEY SYNC (0x64)
+    xc.kv["key"] = "sync_key"
+    xc.kv["midino"] = "0x65"
+    xc.kv["options"] = "<Normal/>"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-KEY", "KEY SYNC", i + 1, "normal")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
+
+    xc.kv["key"] = "reset_key"
+    xc.kv["midino"] = "0x64"
+    for i in range(num_decks):
+        xc.kv["group"] = f"[Channel{i + 1}]"
+        xc.kv["description"] = gen_description("D-KEY", "KEY RESET", i + 1, "shift")
+        xc.kv["status"] = hexfmt(0x90 + i)
+        xc.print(il, "control", entries)
 
 
 def section_mixer(xc, num_decks):
@@ -445,7 +445,7 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter3"
     for i in range(num_decks):
         xc.kv["midino"] = "0x07"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
         xc.kv["description"] = gen_description("M4", "EQ Hi", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
@@ -454,7 +454,7 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter2"
     for i in range(num_decks):
         xc.kv["midino"] = "0x0B"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
         xc.kv["description"] = gen_description("M5", "EQ Mid", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
@@ -463,9 +463,9 @@ def section_mixer(xc, num_decks):
     xc.kv["key"] = "parameter1"
     for i in range(num_decks):
         xc.kv["midino"] = "0x0F"
-        xc.kv["options"] = "<FourteenBitCC/>"
+        xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
         xc.kv["group"] = f"[EqualizerRack1_[Channel{i + 1}]_Effect1]"
-        xc.kv["description"] = gen_description("M5", "EQ Mid", i + 1, "normal")
+        xc.kv["description"] = gen_description("M6", "EQ Lo", i + 1, "normal")
         xc.kv["status"] = hexfmt(int("0xB0", 16) + i)
         xc.print(il, "control", entries)
 
@@ -535,6 +535,39 @@ def section_mixer(xc, num_decks):
     xc.print(il, "control", entries)
 
 
+def section_pads(xc, num_decks):
+    il = 2
+    xc.comment(il, "control", "<!--")
+    xc.comment(il, "control", "**")
+    xc.comment(il, "control", "** Performance pads: Hot Cue, Beat Jump, Sampler")
+    xc.comment(il, "control", "**  Deck 1: status 0x97 (normal) / 0x98 (shift)")
+    xc.comment(il, "control", "**  Deck 2: status 0x99 (normal) / 0x9A (shift)")
+    xc.comment(il, "control", "**  Decks 3/4: MIDI not yet confirmed, skipped")
+    xc.comment(il, "control", "-->")
+
+    entries = ["description", "group", "key", "status", "midino", "options"]
+    xc.kv["options"] = "<Script-Binding/>"
+
+    pad_modes = [
+        ("Hot Cue",   f"{prefix}.hotcuePadInput",   0x00),
+        ("Beat Jump", f"{prefix}.beatjumpPadInput",  0x20),
+        ("Sampler",   f"{prefix}.samplerPadInput",   0x30),
+    ]
+    # (deck_num, normal_status, shift_status)
+    pad_decks = [(1, 0x97, 0x98), (2, 0x99, 0x9A)]
+
+    for mode_label, key_fn, note_base in pad_modes:
+        xc.kv["key"] = key_fn
+        for deck_num, st_norm, st_shift in pad_decks:
+            xc.kv["group"] = f"[Channel{deck_num}]"
+            for st, shift_label in [(st_norm, "normal"), (st_shift, "shift")]:
+                xc.kv["status"] = hexfmt(st)
+                for pad in range(8):
+                    xc.kv["description"] = f"{mode_label} pad {pad + 1} - Deck {deck_num} - {shift_label}"
+                    xc.kv["midino"] = hexfmt(note_base + pad)
+                    xc.print(il, "control", entries)
+
+
 def main():
     xc = XmlConfig()
     num_decks = 4
@@ -542,6 +575,7 @@ def main():
     section_browsing(xc, num_decks)
     section_deck(xc, num_decks)
     section_mixer(xc, num_decks)
+    section_pads(xc, num_decks)
 
     section_header()
     xc.print_section(2, "control")

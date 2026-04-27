@@ -3,11 +3,12 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2025-12-28 18:52</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:56</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
         <scriptfiles>
+            <file filename="midi-components-0.0.js"/>
             <file filename="common-controller-scripts.js"/>
             <file functionprefix="PioneerDDJGRV6" filename="Pioneer-DDJ-GRV6-scripts.js"/>
         </scriptfiles>
@@ -115,224 +116,224 @@
             <control>
                 <description>D1 Play/Pause - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x90</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x91</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x92</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>D1 Play/Pause - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>play</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x93</status>
                 <midino>0x0B</midino>
-                <options><Toggled/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D1 shift Play/Pause - Deck 1 - reverse playback</description>
+                <description>D1 shift Play/Pause - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>reverseroll</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x90</status>
                 <midino>0x47</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D1 shift Play/Pause - Deck 2 - reverse playback</description>
+                <description>D1 shift Play/Pause - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>reverseroll</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x91</status>
                 <midino>0x47</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D1 shift Play/Pause - Deck 3 - reverse playback</description>
+                <description>D1 shift Play/Pause - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>reverseroll</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x92</status>
                 <midino>0x47</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D1 shift Play/Pause - Deck 4 - reverse playback</description>
+                <description>D1 shift Play/Pause - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>reverseroll</key>
+                <key>PioneerDDJGRV6.playButtonInput</key>
                 <status>0x93</status>
                 <midino>0x47</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 1 - normal</description>
+                <description>D2 set/call cue - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x90</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 2 - normal</description>
+                <description>D2 set/call cue - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x91</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 3 - normal</description>
+                <description>D2 set/call cue - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x92</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 set/call cue, back cue - Deck 4 - normal</description>
+                <description>D2 set/call cue - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>cue_default</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x93</status>
                 <midino>0x0C</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 jump to track start - Deck 1 - normal</description>
+                <description>D2 shift+cue start_play - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>start_play</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x90</status>
                 <midino>0x48</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 jump to track start - Deck 2 - normal</description>
+                <description>D2 shift+cue start_play - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>start_play</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x91</status>
                 <midino>0x48</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 jump to track start - Deck 3 - normal</description>
+                <description>D2 shift+cue start_play - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>start_play</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x92</status>
                 <midino>0x48</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D2 jump to track start - Deck 4 - normal</description>
+                <description>D2 shift+cue start_play - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>start_play</key>
+                <key>PioneerDDJGRV6.cueButtonInput</key>
                 <status>0x93</status>
                 <midino>0x48</midino>
-                <options><Normal/></options>
+                <options><Script-Binding/></options>
             </control>
         <!-- jog dial start -->
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 1 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 2 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 3 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode ON - Deck 4 - scratch</description>
+                <description>D4 Jog Platter Vinyl mode ON scratch - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x22</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 1 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 2 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 3 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter - Deck 4 - pitch bend</description>
+                <description>D4 Jog Platter pitch bend - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x21</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 1 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB0</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 2 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB1</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 3 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB2</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter Vinyl mode OFF - Deck 4 - pitch bend</description>
+                <description>D4 Jog Platter Vinyl mode OFF pitch bend - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTurn</key>
+                <key>PioneerDDJGRV6.jogWheelInput</key>
                 <status>0xB3</status>
                 <midino>0x23</midino>
                 <options><Script-Binding/></options>
@@ -370,65 +371,65 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 1 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x90</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 2 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x91</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 3 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x92</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch - Deck 4 - enable on touch / disable on release</description>
+                <description>D4 Jog Platter touch low speed - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x93</status>
                 <midino>0x36</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 1 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 1 - normal</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x90</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 2 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 2 - normal</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x91</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 3 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 3 - normal</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x92</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D4 Jog Platter touch scratch / pitch bend - Deck 4 - enable on touch / disable on release high speed</description>
+                <description>D4 Jog Platter touch high speed - Deck 4 - normal</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.jogTouch</key>
+                <key>PioneerDDJGRV6.jogTouchInput</key>
                 <status>0x93</status>
                 <midino>0x67</midino>
                 <options><Script-Binding/></options>
@@ -506,7 +507,7 @@
                 <key>loop_in</key>
                 <status>0x90</status>
                 <midino>0x10</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 2 - press, set loop in</description>
@@ -514,7 +515,7 @@
                 <key>loop_in</key>
                 <status>0x91</status>
                 <midino>0x10</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 3 - press, set loop in</description>
@@ -522,7 +523,7 @@
                 <key>loop_in</key>
                 <status>0x92</status>
                 <midino>0x10</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 4 - press, set loop in</description>
@@ -530,7 +531,7 @@
                 <key>loop_in</key>
                 <status>0x93</status>
                 <midino>0x10</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 1 - press, set loop out</description>
@@ -538,7 +539,7 @@
                 <key>loop_out</key>
                 <status>0x90</status>
                 <midino>0x11</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 2 - press, set loop out</description>
@@ -546,7 +547,7 @@
                 <key>loop_out</key>
                 <status>0x91</status>
                 <midino>0x11</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 3 - press, set loop out</description>
@@ -554,7 +555,7 @@
                 <key>loop_out</key>
                 <status>0x92</status>
                 <midino>0x11</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 LOOP IN/4 BEAT - Deck 4 - press, set loop out</description>
@@ -562,7 +563,7 @@
                 <key>loop_out</key>
                 <status>0x93</status>
                 <midino>0x11</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT - Deck 1 - loop off, loop on</description>
@@ -570,7 +571,7 @@
                 <key>reloop_toggle</key>
                 <status>0x90</status>
                 <midino>0x4D</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT - Deck 2 - loop off, loop on</description>
@@ -578,7 +579,7 @@
                 <key>reloop_toggle</key>
                 <status>0x91</status>
                 <midino>0x4D</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT - Deck 3 - loop off, loop on</description>
@@ -586,7 +587,7 @@
                 <key>reloop_toggle</key>
                 <status>0x92</status>
                 <midino>0x4D</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT - Deck 4 - loop off, loop on</description>
@@ -594,7 +595,7 @@
                 <key>reloop_toggle</key>
                 <status>0x93</status>
                 <midino>0x4D</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT + shift - Deck 1 - reloop and  stop</description>
@@ -602,7 +603,7 @@
                 <key>reloop_andstop</key>
                 <status>0x90</status>
                 <midino>0x50</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT + shift - Deck 2 - reloop and  stop</description>
@@ -610,7 +611,7 @@
                 <key>reloop_andstop</key>
                 <status>0x91</status>
                 <midino>0x50</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT + shift - Deck 3 - reloop and  stop</description>
@@ -618,7 +619,7 @@
                 <key>reloop_andstop</key>
                 <status>0x92</status>
                 <midino>0x50</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 RELOOP/EXIT + shift - Deck 4 - reloop and  stop</description>
@@ -626,7 +627,7 @@
                 <key>reloop_andstop</key>
                 <status>0x93</status>
                 <midino>0x50</midino>
-                <options><Script-Binding/></options>
+                <options><Normal/></options>
             </control>
             <control>
                 <description>D7 shift LOOP in - Deck 1 - adjust loop in</description>
@@ -665,7 +666,7 @@
                 <group>[Channel1]</group>
                 <key>PioneerDDJGRV6.toggleLoopAdjustOut</key>
                 <status>0x90</status>
-                <midino>0x4E</midino>
+                <midino>0x77</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
@@ -673,7 +674,7 @@
                 <group>[Channel2]</group>
                 <key>PioneerDDJGRV6.toggleLoopAdjustOut</key>
                 <status>0x91</status>
-                <midino>0x4E</midino>
+                <midino>0x77</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
@@ -681,7 +682,7 @@
                 <group>[Channel3]</group>
                 <key>PioneerDDJGRV6.toggleLoopAdjustOut</key>
                 <status>0x92</status>
-                <midino>0x4E</midino>
+                <midino>0x77</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
@@ -689,69 +690,69 @@
                 <group>[Channel4]</group>
                 <key>PioneerDDJGRV6.toggleLoopAdjustOut</key>
                 <status>0x93</status>
-                <midino>0x4E</midino>
+                <midino>0x77</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 1 - beat sync</description>
+                <description>D19 Deck - Deck 1 - beat sync</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x90</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 2 - beat sync</description>
+                <description>D19 Deck - Deck 2 - beat sync</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x91</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 3 - beat sync</description>
+                <description>D19 Deck - Deck 3 - beat sync</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x92</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 4 - beat sync</description>
+                <description>D19 Deck - Deck 4 - beat sync</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x93</status>
                 <midino>0x58</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 1 - beat sync off</description>
+                <description>D19 Deck - Deck 1 - beat sync (shift LED)</description>
                 <group>[Channel1]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x90</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 2 - beat sync off</description>
+                <description>D19 Deck - Deck 2 - beat sync (shift LED)</description>
                 <group>[Channel2]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x91</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 3 - beat sync off</description>
+                <description>D19 Deck - Deck 3 - beat sync (shift LED)</description>
                 <group>[Channel3]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x92</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>D19 Deck  - Deck 4 - beat sync off</description>
+                <description>D19 Deck - Deck 4 - beat sync (shift LED)</description>
                 <group>[Channel4]</group>
-                <key>PioneerDDJGRV6.beatSyncHandler</key>
+                <key>PioneerDDJGRV6.syncButtonInput</key>
                 <status>0x93</status>
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
@@ -839,7 +840,7 @@
                 <key>pregain</key>
                 <status>0xB0</status>
                 <midino>0x04</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M3 TRIM - Deck 2 - normal</description>
@@ -847,7 +848,7 @@
                 <key>pregain</key>
                 <status>0xB1</status>
                 <midino>0x04</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M3 TRIM - Deck 3 - normal</description>
@@ -855,7 +856,7 @@
                 <key>pregain</key>
                 <status>0xB2</status>
                 <midino>0x04</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M3 TRIM - Deck 4 - normal</description>
@@ -863,7 +864,7 @@
                 <key>pregain</key>
                 <status>0xB3</status>
                 <midino>0x04</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 1 - normal</description>
@@ -871,7 +872,7 @@
                 <key>parameter3</key>
                 <status>0xB0</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 2 - normal</description>
@@ -879,7 +880,7 @@
                 <key>parameter3</key>
                 <status>0xB1</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 3 - normal</description>
@@ -887,7 +888,7 @@
                 <key>parameter3</key>
                 <status>0xB2</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M4 EQ Hi - Deck 4 - normal</description>
@@ -895,7 +896,7 @@
                 <key>parameter3</key>
                 <status>0xB3</status>
                 <midino>0x07</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 1 - normal</description>
@@ -903,7 +904,7 @@
                 <key>parameter2</key>
                 <status>0xB0</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 2 - normal</description>
@@ -911,7 +912,7 @@
                 <key>parameter2</key>
                 <status>0xB1</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 3 - normal</description>
@@ -919,7 +920,7 @@
                 <key>parameter2</key>
                 <status>0xB2</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M5 EQ Mid - Deck 4 - normal</description>
@@ -927,39 +928,39 @@
                 <key>parameter2</key>
                 <status>0xB3</status>
                 <midino>0x0B</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 1 - normal</description>
+                <description>M6 EQ Lo - Deck 1 - normal</description>
                 <group>[EqualizerRack1_[Channel1]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB0</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 2 - normal</description>
+                <description>M6 EQ Lo - Deck 2 - normal</description>
                 <group>[EqualizerRack1_[Channel2]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB1</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 3 - normal</description>
+                <description>M6 EQ Lo - Deck 3 - normal</description>
                 <group>[EqualizerRack1_[Channel3]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB2</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
-                <description>M5 EQ Mid - Deck 4 - normal</description>
+                <description>M6 EQ Lo - Deck 4 - normal</description>
                 <group>[EqualizerRack1_[Channel4]_Effect1]</group>
                 <key>parameter1</key>
                 <status>0xB3</status>
                 <midino>0x0F</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>M12 HEADPHONES MIXING - rotate - Monitor Balance</description>
@@ -978,35 +979,35 @@
                 <options><FourteenBitCC/></options>
             </control>
             <control>
-                <description>Effect Color FX (CH {i+1})</description>
-                <group>[QuickEffectRack1_{i+1}]</group>
+                <description>Color FX knob - Channel 1</description>
+                <group>[QuickEffectRack1_[Channel1]]</group>
                 <key>super1</key>
                 <status>0xB6</status>
-                <midino>0x0D</midino>
+                <midino>0x17</midino>
                 <options><FourteenBitCC/></options>
             </control>
             <control>
-                <description>Effect Color FX (CH {i+1})</description>
-                <group>[QuickEffectRack1_{i+1}]</group>
+                <description>Color FX knob - Channel 2</description>
+                <group>[QuickEffectRack1_[Channel2]]</group>
                 <key>super1</key>
                 <status>0xB6</status>
-                <midino>0x0D</midino>
+                <midino>0x18</midino>
                 <options><FourteenBitCC/></options>
             </control>
             <control>
-                <description>Effect Color FX (CH {i+1})</description>
-                <group>[QuickEffectRack1_{i+1}]</group>
+                <description>Color FX knob - Channel 3</description>
+                <group>[QuickEffectRack1_[Channel3]]</group>
                 <key>super1</key>
                 <status>0xB6</status>
-                <midino>0x0D</midino>
+                <midino>0x19</midino>
                 <options><FourteenBitCC/></options>
             </control>
             <control>
-                <description>Effect Color FX (CH {i+1})</description>
-                <group>[QuickEffectRack1_{i+1}]</group>
+                <description>Color FX knob - Channel 4</description>
+                <group>[QuickEffectRack1_[Channel4]]</group>
                 <key>super1</key>
                 <status>0xB6</status>
-                <midino>0x0D</midino>
+                <midino>0x1A</midino>
                 <options><FourteenBitCC/></options>
             </control>
             <control>
@@ -1124,7 +1125,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x10</midino>
                 <options><Script-Binding/></options>
@@ -1132,7 +1133,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x11</midino>
                 <options><Script-Binding/></options>
@@ -1140,7 +1141,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x12</midino>
                 <options><Script-Binding/></options>
@@ -1148,7 +1149,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x13</midino>
                 <options><Script-Binding/></options>
@@ -1156,7 +1157,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x14</midino>
                 <options><Script-Binding/></options>
@@ -1164,7 +1165,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x15</midino>
                 <options><Script-Binding/></options>
@@ -1172,7 +1173,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x16</midino>
                 <options><Script-Binding/></options>
@@ -1180,7 +1181,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x17</midino>
                 <options><Script-Binding/></options>
@@ -1188,7 +1189,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x18</midino>
                 <options><Script-Binding/></options>
@@ -1196,7 +1197,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x19</midino>
                 <options><Script-Binding/></options>
@@ -1204,7 +1205,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x1A</midino>
                 <options><Script-Binding/></options>
@@ -1212,7 +1213,7 @@
             <control>
                 <description>F6 BEAT FX CH SELECT - Select target deck, samplers (SP) or master</description>
                 <group>[EffectRack1_EffectUnit1]</group>
-                <key>PioneerDDJGRV6.fxChannelAbsolute</key>
+                <key>PioneerDDJGRV6.fxChannelSelect</key>
                 <status>0x94</status>
                 <midino>0x1B</midino>
                 <options><Script-Binding/></options>
@@ -1235,206 +1236,6 @@
             </control>
         </controls>
         <outputs>
-            <output>
-                <description>D1 shift Play/Pause - Deck 1 - reverse playback</description>
-                <group>[Channel1]</group>
-                <key>reverseroll</key>
-                <status>0x90</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 2 - reverse playback</description>
-                <group>[Channel2]</group>
-                <key>reverseroll</key>
-                <status>0x91</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 3 - reverse playback</description>
-                <group>[Channel3]</group>
-                <key>reverseroll</key>
-                <status>0x92</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D1 shift Play/Pause - Deck 4 - reverse playback</description>
-                <group>[Channel4]</group>
-                <key>reverseroll</key>
-                <status>0x93</status>
-                <midino>0x47</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 1 - normal</description>
-                <group>[Channel1]</group>
-                <key>cue_default</key>
-                <status>0x90</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 2 - normal</description>
-                <group>[Channel2]</group>
-                <key>cue_default</key>
-                <status>0x91</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 3 - normal</description>
-                <group>[Channel3]</group>
-                <key>cue_default</key>
-                <status>0x92</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 set/call cue, back cue - Deck 4 - normal</description>
-                <group>[Channel4]</group>
-                <key>cue_default</key>
-                <status>0x93</status>
-                <midino>0x0C</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 1 - normal</description>
-                <group>[Channel1]</group>
-                <key>start_play</key>
-                <status>0x90</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 2 - normal</description>
-                <group>[Channel2]</group>
-                <key>start_play</key>
-                <status>0x91</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 3 - normal</description>
-                <group>[Channel3]</group>
-                <key>start_play</key>
-                <status>0x92</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D2 jump to track start - Deck 4 - normal</description>
-                <group>[Channel4]</group>
-                <key>start_play</key>
-                <status>0x93</status>
-                <midino>0x48</midino>
-                <options><Normal/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 1 - beat sync</description>
-                <group>[Channel1]</group>
-                <key>sync_enabled</key>
-                <status>0x90</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 2 - beat sync</description>
-                <group>[Channel2]</group>
-                <key>sync_enabled</key>
-                <status>0x91</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 3 - beat sync</description>
-                <group>[Channel3]</group>
-                <key>sync_enabled</key>
-                <status>0x92</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 4 - beat sync</description>
-                <group>[Channel4]</group>
-                <key>sync_enabled</key>
-                <status>0x93</status>
-                <midino>0x58</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 1 - beat sync off</description>
-                <group>[Channel1]</group>
-                <key>sync_enabled</key>
-                <status>0x90</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 2 - beat sync off</description>
-                <group>[Channel2]</group>
-                <key>sync_enabled</key>
-                <status>0x91</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 3 - beat sync off</description>
-                <group>[Channel3]</group>
-                <key>sync_enabled</key>
-                <status>0x92</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
-            <output>
-                <description>D19 Deck  - Deck 4 - beat sync off</description>
-                <group>[Channel4]</group>
-                <key>sync_enabled</key>
-                <status>0x93</status>
-                <midino>0x5C</midino>
-                <options><Script-Binding/></options>
-                <on>0x7F</on>
-                <off>0x00</off>
-            </output>
             <output>
                 <description>M7 CH CUE - Deck 1 - normal</description>
                 <group>[Channel1]</group>
