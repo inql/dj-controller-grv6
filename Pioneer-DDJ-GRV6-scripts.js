@@ -257,12 +257,14 @@ PioneerDDJGRV6.LightOff = function () {
 
   PioneerDDJGRV6.toggleLight(PioneerDDJGRV6.lights.beatFx, false);
   PioneerDDJGRV6.toggleLight(PioneerDDJGRV6.lights.shiftBeatFx, false);
+  midi.sendShortMsg(0x96, 0x00, 0x00);
+
+  // F6 Beat FX CH SELECT LEDs
+  [0x10, 0x11, 0x12, 0x13, 0x14, 0x16].forEach(function(n) {
+    midi.sendShortMsg(0x94, n, 0x00);
+  });
 };
 
-PioneerDDJGRV6.initFx = function () {
-  engine.setValue("[EffectRack1_EffectUnit1]", "group_[Channel1]_enable", 1);
-  engine.setValue("[EffectRack1_EffectUnit1_Effect1]", "enabled", 1);
-};
 
 PioneerDDJGRV6.init = function () {
   console.log("Pioneer DDJ-GRV6: init() starting...");
@@ -310,18 +312,6 @@ PioneerDDJGRV6.init = function () {
   midi.sendShortMsg(0x9f, 0x00, 0x7f); // Startup Animation Deck 1
   midi.sendShortMsg(0x9f, 0x01, 0x7f); // Startup Animation Deck 2
 
-  for (var i = 1; i <= 3; i++) {
-    engine.makeConnection(
-      "[EffectRack1_EffectUnit1_Effect" + i + "]",
-      "enabled",
-      PioneerDDJGRV6.toggleFxLight,
-    );
-  }
-  engine.makeConnection(
-    "[EffectRack1_EffectUnit1]",
-    "focused_effect",
-    PioneerDDJGRV6.toggleFxLight,
-  );
   engine.makeConnection(
     "[EffectRack1_EffectUnit1]",
     "enabled",
@@ -337,11 +327,23 @@ PioneerDDJGRV6.init = function () {
     12,
   );
 
-  PioneerDDJGRV6.updateFxLed(
-    engine.getValue("[EffectRack1_EffectUnit1]", "enabled"),
+  engine.makeConnection(
+    "[QuickEffectRack1_[Channel1]]",
+    "enabled",
+    PioneerDDJGRV6.colorFxLed,
   );
 
-  PioneerDDJGRV6.initFx();
+  // Reset FX to disabled at startup so LEDs are off and state is predictable.
+  // Color FX knobs reset to 0.5 (center = no effect); soft_takeover in XML then requires
+  // the physical knob to sweep through center before it takes effect.
+  engine.setValue("[EffectRack1_EffectUnit1]", "enabled", 0);
+  for (var fi = 1; fi <= 4; fi++) {
+    var colorFxG = "[QuickEffectRack1_[Channel" + fi + "]]";
+    engine.setValue(colorFxG, "enabled", 0);
+    engine.setValue(colorFxG, "super1", 0.5);
+  }
+  PioneerDDJGRV6.updateFxLed(0);
+  PioneerDDJGRV6.colorFxLed(0);
 
   console.log("Pioneer DDJ-GRV6: Initialization complete.");
 };
@@ -375,25 +377,6 @@ PioneerDDJGRV6.vuMeterUpdate = function (value, group) {
 //
 // Effects
 //
-
-PioneerDDJGRV6.toggleFxLight = function (_value, _group, _control) {
-  const enabled = engine.getValue(PioneerDDJGRV6.focusedFxGroup(), "enabled");
-
-  PioneerDDJGRV6.toggleLight(PioneerDDJGRV6.lights.beatFx, enabled);
-  PioneerDDJGRV6.toggleLight(PioneerDDJGRV6.lights.shiftBeatFx, enabled);
-};
-
-PioneerDDJGRV6.focusedFxGroup = function () {
-  var focusedFx = engine.getValue(
-    "[EffectRack1_EffectUnit1]",
-    "focused_effect",
-  );
-  // If 0 is returned (no focused effect), default to slot 1
-  if (focusedFx < 1) {
-    focusedFx = 1;
-  }
-  return "[EffectRack1_EffectUnit1_Effect" + focusedFx + "]";
-};
 
 //
 // Loop IN/OUT ADJUST
@@ -691,6 +674,11 @@ PioneerDDJGRV6.fxChannelSelect = function (
   } else {
     engine.setParameter(group, "group_" + targetDeck + "_enable", 1);
   }
+
+  [0x10, 0x11, 0x12, 0x13, 0x14, 0x16].forEach(function(n) {
+    midi.sendShortMsg(0x94, n, 0x00);
+  });
+  midi.sendShortMsg(0x94, control, 0x7f);
 };
 
 // Performance pad dispatchers: route to the correct deck's button by status byte.
@@ -719,12 +707,42 @@ PioneerDDJGRV6.samplerPadInput = function(channel, control, value, status, group
     }
 };
 
+// F8 LED: Status 0x94, Data1 0x47, ON=0x7F OFF=0x00 (per official MIDI docs).
 PioneerDDJGRV6.updateFxLed = function (value) {
   midi.sendShortMsg(0x94, 0x47, value > 0 ? 0x7f : 0x00);
-  if (!value) {
-    // also send note-off variant; some hardware firmware responds to both
-    midi.sendShortMsg(0x84, 0x47, 0x00);
+};
+
+// F2 LED: Status 0x96, Data1 0x00, ON=0x7F OFF=0x00 (per official MIDI docs).
+PioneerDDJGRV6.colorFxLed = function (value) {
+  midi.sendShortMsg(0x96, 0x00, value > 0 ? 0x7f : 0x00);
+};
+
+// Color FX ON/OFF: toggle QuickEffect enabled on all 4 channels simultaneously.
+PioneerDDJGRV6.colorFxOnOff = function (channel, control, value, status, group) {
+  if (value === 0) return;
+  var newState = engine.getValue("[QuickEffectRack1_[Channel1]]", "enabled") ? 0 : 1;
+  for (var i = 1; i <= 4; i++) {
+    engine.setValue("[QuickEffectRack1_[Channel" + i + "]]", "enabled", newState);
   }
+};
+
+// SHIFT + Color FX: cycle to next Color FX preset on all 4 channels.
+// Reset super1 to 0.5 (center = no effect) so the new preset starts neutral.
+// The XML <soft_takeover/> on this knob requires the physical knob to sweep through
+// the current value (0.5) before it takes effect — no abrupt jumps.
+PioneerDDJGRV6.colorFxSet = function (channel, control, value, status, group) {
+  if (value === 0) return;
+  for (var i = 1; i <= 4; i++) {
+    var g = "[QuickEffectRack1_[Channel" + i + "]]";
+    engine.setValue(g, "next_chain_preset", 1);
+    engine.setValue(g, "super1", 0.5);
+  }
+};
+
+// SHIFT + Beat FX ON/OFF (Release FX): force-disable the Beat FX unit.
+PioneerDDJGRV6.beatFxRelease = function (channel, control, value, status, group) {
+  if (value === 0) return;
+  engine.setValue(group, "enabled", 0);
 };
 
 // F8: effect on/off

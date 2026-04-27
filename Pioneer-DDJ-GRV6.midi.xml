@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-26 13:56</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-27 17:42</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -757,6 +757,262 @@
                 <midino>0x5C</midino>
                 <options><Script-Binding/></options>
             </control>
+            <control>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>keylock</key>
+                <status>0x90</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>keylock</key>
+                <status>0x91</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>keylock</key>
+                <status>0x92</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>keylock</key>
+                <status>0x93</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-TEMPO TEMPO RANGE cycle - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.tempoRangeButton</key>
+                <status>0x90</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D-TEMPO TEMPO RANGE cycle - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.tempoRangeButton</key>
+                <status>0x91</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D-TEMPO TEMPO RANGE cycle - Deck 3 - shift</description>
+                <group>[Channel3]</group>
+                <key>PioneerDDJGRV6.tempoRangeButton</key>
+                <status>0x92</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D-TEMPO TEMPO RANGE cycle - Deck 4 - shift</description>
+                <group>[Channel4]</group>
+                <key>PioneerDDJGRV6.tempoRangeButton</key>
+                <status>0x93</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>D-QUANTIZE QUANTIZE - Deck 1 - toggle</description>
+                <group>[Channel1]</group>
+                <key>quantize</key>
+                <status>0x90</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-QUANTIZE QUANTIZE - Deck 2 - toggle</description>
+                <group>[Channel2]</group>
+                <key>quantize</key>
+                <status>0x91</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-QUANTIZE QUANTIZE - Deck 3 - toggle</description>
+                <group>[Channel3]</group>
+                <key>quantize</key>
+                <status>0x92</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-QUANTIZE QUANTIZE - Deck 4 - toggle</description>
+                <group>[Channel4]</group>
+                <key>quantize</key>
+                <status>0x93</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-SLIP SLIP - Deck 1 - toggle</description>
+                <group>[Channel1]</group>
+                <key>slip_enabled</key>
+                <status>0x90</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-SLIP SLIP - Deck 2 - toggle</description>
+                <group>[Channel2]</group>
+                <key>slip_enabled</key>
+                <status>0x91</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-SLIP SLIP - Deck 3 - toggle</description>
+                <group>[Channel3]</group>
+                <key>slip_enabled</key>
+                <status>0x92</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-SLIP SLIP - Deck 4 - toggle</description>
+                <group>[Channel4]</group>
+                <key>slip_enabled</key>
+                <status>0x93</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL left loop /2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>loop_halve</key>
+                <status>0x90</status>
+                <midino>0x51</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL left loop /2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>loop_halve</key>
+                <status>0x91</status>
+                <midino>0x51</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL left loop /2 - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>loop_halve</key>
+                <status>0x92</status>
+                <midino>0x51</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL left loop /2 - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>loop_halve</key>
+                <status>0x93</status>
+                <midino>0x51</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL right loop x2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>loop_double</key>
+                <status>0x90</status>
+                <midino>0x53</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL right loop x2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>loop_double</key>
+                <status>0x91</status>
+                <midino>0x53</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL right loop x2 - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>loop_double</key>
+                <status>0x92</status>
+                <midino>0x53</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-CALL CALL right loop x2 - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>loop_double</key>
+                <status>0x93</status>
+                <midino>0x53</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY SYNC - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>sync_key</key>
+                <status>0x90</status>
+                <midino>0x65</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY SYNC - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>sync_key</key>
+                <status>0x91</status>
+                <midino>0x65</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY SYNC - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>sync_key</key>
+                <status>0x92</status>
+                <midino>0x65</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY SYNC - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>sync_key</key>
+                <status>0x93</status>
+                <midino>0x65</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY RESET - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>reset_key</key>
+                <status>0x90</status>
+                <midino>0x64</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY RESET - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>reset_key</key>
+                <status>0x91</status>
+                <midino>0x64</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY RESET - Deck 3 - shift</description>
+                <group>[Channel3]</group>
+                <key>reset_key</key>
+                <status>0x92</status>
+                <midino>0x64</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>D-KEY KEY RESET - Deck 4 - shift</description>
+                <group>[Channel4]</group>
+                <key>reset_key</key>
+                <status>0x93</status>
+                <midino>0x64</midino>
+                <options><Normal/></options>
+            </control>
         <!--
         **
         ** the Mixxer
@@ -984,7 +1240,7 @@
                 <key>super1</key>
                 <status>0xB6</status>
                 <midino>0x17</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>Color FX knob - Channel 2</description>
@@ -992,7 +1248,7 @@
                 <key>super1</key>
                 <status>0xB6</status>
                 <midino>0x18</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>Color FX knob - Channel 3</description>
@@ -1000,7 +1256,7 @@
                 <key>super1</key>
                 <status>0xB6</status>
                 <midino>0x19</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
             </control>
             <control>
                 <description>Color FX knob - Channel 4</description>
@@ -1008,7 +1264,23 @@
                 <key>super1</key>
                 <status>0xB6</status>
                 <midino>0x1A</midino>
-                <options><FourteenBitCC/></options>
+                <options><FourteenBitCC/><soft_takeover/></options>
+            </control>
+            <control>
+                <description>Color FX ON/OFF - toggle Sound Color FX on all channels</description>
+                <group>[Master]</group>
+                <key>PioneerDDJGRV6.colorFxOnOff</key>
+                <status>0x96</status>
+                <midino>0x00</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Color FX SET +SHIFT - cycle Color FX preset on all channels</description>
+                <group>[Master]</group>
+                <key>PioneerDDJGRV6.colorFxSet</key>
+                <status>0x96</status>
+                <midino>0x08</midino>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>F5 BEAT FX SELECT - rotate to change effect</description>
@@ -1234,8 +1506,911 @@
                 <midino>0x47</midino>
                 <options><Script-Binding/></options>
             </control>
+            <control>
+                <description>F8 BEAT FX ON/OFF +SHIFT (Release FX) - force-disable Beat FX</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJGRV6.beatFxRelease</key>
+                <status>0x94</status>
+                <midino>0x43</midino>
+                <options><Script-Binding/></options>
+            </control>
+        <!--
+        **
+        ** Performance pads: Hot Cue, Beat Jump, Sampler
+        **  Deck 1: status 0x97 (normal) / 0x98 (shift)
+        **  Deck 2: status 0x99 (normal) / 0x9A (shift)
+        **  Decks 3/4: MIDI not yet confirmed, skipped
+        -->
+            <control>
+                <description>Hot Cue pad 1 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x00</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x01</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 3 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x02</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 4 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 5 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x04</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 6 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x05</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 7 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x06</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 8 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x97</status>
+                <midino>0x07</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 1 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x00</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 2 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x01</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 3 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x02</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 4 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 5 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x04</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 6 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x05</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 7 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x06</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 8 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x98</status>
+                <midino>0x07</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 1 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x00</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x01</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 3 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x02</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 4 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 5 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x04</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 6 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x05</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 7 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x06</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 8 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x99</status>
+                <midino>0x07</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 1 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x00</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 2 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x01</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 3 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x02</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 4 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 5 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x04</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 6 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x05</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 7 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x06</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Hot Cue pad 8 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.hotcuePadInput</key>
+                <status>0x9A</status>
+                <midino>0x07</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 1 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x20</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x21</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 3 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x22</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 4 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x23</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 5 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x24</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 6 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x25</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 7 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x26</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 8 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x97</status>
+                <midino>0x27</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 1 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x20</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 2 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x21</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 3 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x22</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 4 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x23</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 5 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x24</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 6 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x25</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 7 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x26</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 8 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x98</status>
+                <midino>0x27</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 1 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x20</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x21</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 3 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x22</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 4 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x23</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 5 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x24</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 6 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x25</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 7 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x26</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 8 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x99</status>
+                <midino>0x27</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 1 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x20</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 2 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x21</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 3 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x22</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 4 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x23</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 5 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x24</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 6 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x25</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 7 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x26</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Jump pad 8 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatjumpPadInput</key>
+                <status>0x9A</status>
+                <midino>0x27</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 1 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x30</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x31</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 3 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x32</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 4 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x33</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 5 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 6 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x35</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 7 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x36</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 8 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x97</status>
+                <midino>0x37</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 1 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x30</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 2 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x31</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 3 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x32</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 4 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x33</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 5 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 6 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x35</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 7 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x36</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 8 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x98</status>
+                <midino>0x37</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 1 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x30</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x31</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 3 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x32</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 4 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x33</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 5 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 6 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x35</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 7 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x36</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 8 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x99</status>
+                <midino>0x37</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 1 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x30</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 2 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x31</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 3 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x32</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 4 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x33</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 5 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 6 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x35</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 7 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x36</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Sampler pad 8 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.samplerPadInput</key>
+                <status>0x9A</status>
+                <midino>0x37</midino>
+                <options><Script-Binding/></options>
+            </control>
         </controls>
         <outputs>
+            <output>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>keylock</key>
+                <status>0x90</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>keylock</key>
+                <status>0x91</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 3 - normal</description>
+                <group>[Channel3]</group>
+                <key>keylock</key>
+                <status>0x92</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-TEMPO MASTER TEMPO key lock - Deck 4 - normal</description>
+                <group>[Channel4]</group>
+                <key>keylock</key>
+                <status>0x93</status>
+                <midino>0x1A</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-QUANTIZE QUANTIZE - Deck 1 - toggle</description>
+                <group>[Channel1]</group>
+                <key>quantize</key>
+                <status>0x90</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-QUANTIZE QUANTIZE - Deck 2 - toggle</description>
+                <group>[Channel2]</group>
+                <key>quantize</key>
+                <status>0x91</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-QUANTIZE QUANTIZE - Deck 3 - toggle</description>
+                <group>[Channel3]</group>
+                <key>quantize</key>
+                <status>0x92</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-QUANTIZE QUANTIZE - Deck 4 - toggle</description>
+                <group>[Channel4]</group>
+                <key>quantize</key>
+                <status>0x93</status>
+                <midino>0x35</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-SLIP SLIP - Deck 1 - toggle</description>
+                <group>[Channel1]</group>
+                <key>slip_enabled</key>
+                <status>0x90</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-SLIP SLIP - Deck 2 - toggle</description>
+                <group>[Channel2]</group>
+                <key>slip_enabled</key>
+                <status>0x91</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-SLIP SLIP - Deck 3 - toggle</description>
+                <group>[Channel3]</group>
+                <key>slip_enabled</key>
+                <status>0x92</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
+            <output>
+                <description>D-SLIP SLIP - Deck 4 - toggle</description>
+                <group>[Channel4]</group>
+                <key>slip_enabled</key>
+                <status>0x93</status>
+                <midino>0x40</midino>
+                <options><Normal/></options>
+                <on>0x7F</on>
+                <minimum>0.5</minimum>
+            </output>
             <output>
                 <description>M7 CH CUE - Deck 1 - normal</description>
                 <group>[Channel1]</group>

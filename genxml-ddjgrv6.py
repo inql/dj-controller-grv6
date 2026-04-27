@@ -491,12 +491,25 @@ def section_mixer(xc, num_decks):
     # Formula: MSB = 0x17 + i  (i=0 for CH1)
     xc.kv["key"] = "super1"
     xc.kv["status"] = "0xB6"
-    xc.kv["options"] = "<FourteenBitCC/>"
+    xc.kv["options"] = "<FourteenBitCC/><soft_takeover/>"
     for i in range(num_decks):
         xc.kv["description"] = f"Color FX knob - Channel {i + 1}"
         xc.kv["group"] = f"[QuickEffectRack1_[Channel{i + 1}]]"
         xc.kv["midino"] = hexfmt(0x17 + i)
         xc.print(il, "control", entries)
+
+    xc.kv["group"] = "[Master]"
+    xc.kv["options"] = "<Script-Binding/>"
+    xc.kv["status"] = "0x96"
+    xc.kv["description"] = "Color FX ON/OFF - toggle Sound Color FX on all channels"
+    xc.kv["key"] = f"{prefix}.colorFxOnOff"
+    xc.kv["midino"] = "0x00"
+    xc.print(il, "control", entries)
+
+    xc.kv["description"] = "Color FX SET +SHIFT - cycle Color FX preset on all channels"
+    xc.kv["key"] = f"{prefix}.colorFxSet"
+    xc.kv["midino"] = "0x08"
+    xc.print(il, "control", entries)
 
     xc.kv["group"] = "[EffectRack1_EffectUnit1]"
     xc.kv["description"] = "F5 BEAT FX SELECT - rotate to change effect"
@@ -532,6 +545,11 @@ def section_mixer(xc, num_decks):
     xc.kv["options"] = "<Script-Binding/>"
     xc.kv["status"] = "0x94"
     xc.kv["midino"] = "0x47"
+    xc.print(il, "control", entries)
+
+    xc.kv["description"] = "F8 BEAT FX ON/OFF +SHIFT (Release FX) - force-disable Beat FX"
+    xc.kv["key"] = f"{prefix}.beatFxRelease"
+    xc.kv["midino"] = "0x43"
     xc.print(il, "control", entries)
 
 
