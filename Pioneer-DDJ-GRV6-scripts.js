@@ -266,6 +266,9 @@ PioneerDDJGRV6.LightOff = function () {
 
   // F9 Beat Indicator LEDs
   midi.sendShortMsg(0xb4, 0x40, 0x00);
+  // F3/F4 Beat directional LEDs
+  midi.sendShortMsg(0x94, 0x4a, 0x00);
+  midi.sendShortMsg(0x94, 0x4b, 0x00);
 };
 
 
@@ -801,7 +804,12 @@ PioneerDDJGRV6.applyBeatFraction = function () {
         "parameter1",
         PioneerDDJGRV6.beatFractions[PioneerDDJGRV6.beatIndex]
     );
-    midi.sendShortMsg(0xb4, 0x40, 1 << PioneerDDJGRV6.beatIndex);
+    // F9 beat indicator: sequential position value 1–8 (MIDI doc examples: 07h=8 beats, 0Ah=32 beats)
+    midi.sendShortMsg(0xb4, 0x40, PioneerDDJGRV6.beatIndex + 1);
+    // F3/F4 directional LEDs: lit when navigation is still possible in that direction
+    var maxIdx = PioneerDDJGRV6.beatFractions.length - 1;
+    midi.sendShortMsg(0x94, 0x4a, PioneerDDJGRV6.beatIndex > 0 ? 0x7f : 0x00);
+    midi.sendShortMsg(0x94, 0x4b, PioneerDDJGRV6.beatIndex < maxIdx ? 0x7f : 0x00);
 };
 
 PioneerDDJGRV6.beatLeft = function (channel, control, value, status, group) {
