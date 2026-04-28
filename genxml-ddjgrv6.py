@@ -531,14 +531,13 @@ def section_mixer(xc, num_decks):
         xc.kv["midino"] = hexfmt(int("0x10", 16) + i)
         xc.print(il, "control", entries)
 
-    xc.kv["description"] = "F7 BEAT FX LEVEL/DEPTH (Hi/Res)"
-    # xc.kv['key'] = f'{prefix}.levelDepthHiRes'
-    # xc.kv['key'] = 'mix'
     xc.kv["key"] = f"{prefix}.levelDepthDirect"
-    xc.kv["options"] = "<FourteenBitCC/><Script-Binding/>"
+    xc.kv["options"] = "<Script-Binding/>"
     xc.kv["status"] = "0xB4"
-    xc.kv["midino"] = "0x02"
-    xc.print(il, "control", entries)
+    for midino, label in [("0x02", "F7 BEAT FX LEVEL/DEPTH - MSB"), ("0x22", "F7 BEAT FX LEVEL/DEPTH - LSB")]:
+        xc.kv["description"] = label
+        xc.kv["midino"] = midino
+        xc.print(il, "control", entries)
 
     xc.kv["description"] = "F8 BEAT FX ON/OFF - Toggle effect on/off"
     xc.kv["key"] = f"{prefix}.beatFxOnOff"

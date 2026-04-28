@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-27 17:42</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-28 20:59</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -1491,12 +1491,20 @@
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>F7 BEAT FX LEVEL/DEPTH (Hi/Res)</description>
+                <description>F7 BEAT FX LEVEL/DEPTH - MSB</description>
                 <group>[EffectRack1_EffectUnit1]</group>
                 <key>PioneerDDJGRV6.levelDepthDirect</key>
                 <status>0xB4</status>
                 <midino>0x02</midino>
-                <options><FourteenBitCC/><Script-Binding/></options>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>F7 BEAT FX LEVEL/DEPTH - LSB</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJGRV6.levelDepthDirect</key>
+                <status>0xB4</status>
+                <midino>0x22</midino>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>F8 BEAT FX ON/OFF - Toggle effect on/off</description>
