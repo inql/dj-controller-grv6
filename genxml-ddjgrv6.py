@@ -539,6 +539,17 @@ def section_mixer(xc, num_decks):
         xc.kv["midino"] = midino
         xc.print(il, "control", entries)
 
+    for midino, label, fn in [
+        ("0x4A", "F3 BEAT LEFT - Step beat division down", "beatLeft"),
+        ("0x4B", "F4 BEAT RIGHT - Step beat division up", "beatRight"),
+    ]:
+        xc.kv["description"] = label
+        xc.kv["key"] = f"{prefix}.{fn}"
+        xc.kv["options"] = "<Script-Binding/>"
+        xc.kv["status"] = "0x94"
+        xc.kv["midino"] = midino
+        xc.print(il, "control", entries)
+
     xc.kv["description"] = "F8 BEAT FX ON/OFF - Toggle effect on/off"
     xc.kv["key"] = f"{prefix}.beatFxOnOff"
     xc.kv["options"] = "<Script-Binding/>"

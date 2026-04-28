@@ -263,6 +263,9 @@ PioneerDDJGRV6.LightOff = function () {
   [0x10, 0x11, 0x12, 0x13, 0x14, 0x16].forEach(function(n) {
     midi.sendShortMsg(0x94, n, 0x00);
   });
+
+  // F9 Beat Indicator LEDs
+  midi.sendShortMsg(0xb4, 0x40, 0x00);
 };
 
 
@@ -281,6 +284,7 @@ PioneerDDJGRV6.init = function () {
 
   engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
   PioneerDDJGRV6.LightOff();
+  PioneerDDJGRV6.applyBeatFraction();
 
   // Ensure enough sampler slots exist for all SamplerButton instances.
   const samplerCount = 16;
@@ -755,42 +759,63 @@ PioneerDDJGRV6.beatFxOnOff = function (channel, control, value, status, group) {
 
     if (newState === 1) {
       engine.setValue("[EffectRack1_EffectUnit1_Effect1]", "enabled", 1);
-      if (engine.getValue("[EffectRack1_EffectUnit1_Effect1]", "meta") === 0) {
-        engine.setValue("[EffectRack1_EffectUnit1_Effect1]", "meta", 0.5);
-      }
+      PioneerDDJGRV6.applyBeatFraction();
     }
   }
 };
 
-// F7: effect level/depth (14-bit). Only writes to super1 after LSB to avoid
-// stale half-pair values on MSB arrival.
+// F7: Beat FX level/depth (14-bit) → unit mix (wet/dry).
+// 0 = dry (no effect), 1 = fully wet. Matches Pioneer's Level/Depth behaviour.
+// Buffers MSB; writes mix only on LSB arrival.
 PioneerDDJGRV6.f7_msb = 0;
 
-PioneerDDJGRV6.levelDepthDirect = function (
-  channel,
-  control,
-  value,
-  status,
-  group,
-) {
+PioneerDDJGRV6.levelDepthDirect = function (channel, control, value, status, group) {
   if (control === 0x02) {
     PioneerDDJGRV6.f7_msb = value;
     return;
   }
   if (control !== 0x22) return;
+  engine.setValue(group, "mix", ((PioneerDDJGRV6.f7_msb << 7) | value) / 16383);
+};
 
-  var fullVal = (PioneerDDJGRV6.f7_msb << 7) | value;
-  var normalized = fullVal / 16383;
+// F3/F4 beat division — 8 positions matching the GRV6's F9 indicator LEDs.
+// GRV6 hardware labels: 1/4, 1/2, 3/4, 1, 4, 8, 16, 32 beats.
+// Values are normalized parameter1 for Mixxx's Echo effect (log scale ~1/8..8 beats,
+// formula: log2(beats*8)/6). Values above Echo's 8-beat max clamp to 1.0.
+// Recalibrate if using effects with a different time-parameter range.
+PioneerDDJGRV6.beatFractions = [
+    0.167,  // 1/4 beat
+    0.333,  // 1/2 beat
+    0.431,  // 3/4 beat
+    0.500,  // 1 beat   ← matches Echo default
+    0.833,  // 4 beats
+    1.000,  // 8 beats  (Echo max)
+    1.000,  // 16 beats (clamped to Echo max)
+    1.000,  // 32 beats (clamped to Echo max)
+];
+PioneerDDJGRV6.beatIndex = 3; // default: 1 beat
 
-  engine.setValue(group, "super1", normalized);
+PioneerDDJGRV6.applyBeatFraction = function () {
+    engine.setValue(
+        "[EffectRack1_EffectUnit1_Effect1]",
+        "parameter1",
+        PioneerDDJGRV6.beatFractions[PioneerDDJGRV6.beatIndex]
+    );
+    midi.sendShortMsg(0xb4, 0x40, 1 << PioneerDDJGRV6.beatIndex);
+};
 
-  if (normalized > 0) {
-    for (var i = 1; i <= 3; i++) {
-      var slot = "[EffectRack1_EffectUnit1_Effect" + i + "]";
-      if (engine.getValue(slot, "enabled") === 0)
-        engine.setValue(slot, "enabled", 1);
+PioneerDDJGRV6.beatLeft = function (channel, control, value, status, group) {
+    if (value !== 0x7f) return;
+    if (PioneerDDJGRV6.beatIndex > 0) PioneerDDJGRV6.beatIndex--;
+    PioneerDDJGRV6.applyBeatFraction();
+};
+
+PioneerDDJGRV6.beatRight = function (channel, control, value, status, group) {
+    if (value !== 0x7f) return;
+    if (PioneerDDJGRV6.beatIndex < PioneerDDJGRV6.beatFractions.length - 1) {
+        PioneerDDJGRV6.beatIndex++;
     }
-  }
+    PioneerDDJGRV6.applyBeatFraction();
 };
 
 PioneerDDJGRV6.shutdown = function () {

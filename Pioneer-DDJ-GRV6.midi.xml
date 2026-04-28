@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-28 20:59</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-28 21:38</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -1504,6 +1504,22 @@
                 <key>PioneerDDJGRV6.levelDepthDirect</key>
                 <status>0xB4</status>
                 <midino>0x22</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>F3 BEAT LEFT - Step beat division down</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJGRV6.beatLeft</key>
+                <status>0x94</status>
+                <midino>0x4A</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>F4 BEAT RIGHT - Step beat division up</description>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>PioneerDDJGRV6.beatRight</key>
+                <status>0x94</status>
+                <midino>0x4B</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
