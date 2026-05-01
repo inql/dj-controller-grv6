@@ -790,7 +790,9 @@ PioneerDDJGRV6.levelDepthDirect = function (channel, control, value, status, gro
 // Values are normalized parameter1 for Mixxx's Echo effect (log scale ~1/8..8 beats,
 // formula: log2(beats*8)/6). Values above Echo's 8-beat max clamp to 1.0.
 // Recalibrate if using effects with a different time-parameter range.
-// 10 positions matching rekordbox: 1/8 and 64 are the outer "blinking" extremes.
+// 9 positions: 1/8 is the lower "blinking" extreme (F9 value 0x02 triggers blink).
+// 64-beat upper extreme omitted — 0x0B does not trigger blinking on the hardware,
+// causing an invisible position that requires two F3 presses to escape.
 // parameter1 values for Echo (log scale log2(beats*8)/6, clamped to [0,1]).
 PioneerDDJGRV6.beatFractions = [
     0.000,  // 1/8 beat  (Echo minimum; F9 blinks — below supported range)
@@ -802,11 +804,10 @@ PioneerDDJGRV6.beatFractions = [
     1.000,  // 8 beats  (Echo max)
     1.000,  // 16 beats (clamped)
     1.000,  // 32 beats (clamped)
-    1.000,  // 64 beats (clamped; F9 blinks — above supported range)
 ];
 // F9 Data2 values from official MIDI doc (CC 0x64 on status 0xB4).
-// 0x02 and 0x0B are outside the documented range → hardware blinks the indicator.
-PioneerDDJGRV6.beatF9vals = [0x02, 0x03, 0x04, 0x21, 0x05, 0x07, 0x08, 0x09, 0x0a, 0x0b];
+// 0x02 is below the documented range → hardware blinks the 1/4 indicator.
+PioneerDDJGRV6.beatF9vals = [0x02, 0x03, 0x04, 0x21, 0x05, 0x07, 0x08, 0x09, 0x0a];
 PioneerDDJGRV6.beatIndex = 4; // default: 1 beat
 
 PioneerDDJGRV6.applyBeatFraction = function () {
