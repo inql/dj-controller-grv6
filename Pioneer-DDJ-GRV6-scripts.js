@@ -265,10 +265,7 @@ PioneerDDJGRV6.LightOff = function () {
   });
 
   // F9 Beat Indicator LEDs
-  midi.sendShortMsg(0xb4, 0x40, 0x00);
-  // F3/F4 Beat directional LEDs
-  midi.sendShortMsg(0x94, 0x4a, 0x00);
-  midi.sendShortMsg(0x94, 0x4b, 0x00);
+  midi.sendShortMsg(0xb4, 0x64, 0x00);
 };
 
 
@@ -288,6 +285,13 @@ PioneerDDJGRV6.init = function () {
   engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
   PioneerDDJGRV6.LightOff();
   PioneerDDJGRV6.applyBeatFraction();
+
+  // Re-send F9 after a short delay: the USB device resets during Mixxx init
+  // (visible as "not open for output" warnings in the log), wiping all LEDs.
+  // CO-connected LEDs recover automatically; F9 needs an explicit re-send.
+  engine.beginTimer(1500, function () {
+    PioneerDDJGRV6.applyBeatFraction();
+  }, true);
 
   // Ensure enough sampler slots exist for all SamplerButton instances.
   const samplerCount = 16;
@@ -786,17 +790,24 @@ PioneerDDJGRV6.levelDepthDirect = function (channel, control, value, status, gro
 // Values are normalized parameter1 for Mixxx's Echo effect (log scale ~1/8..8 beats,
 // formula: log2(beats*8)/6). Values above Echo's 8-beat max clamp to 1.0.
 // Recalibrate if using effects with a different time-parameter range.
+// 10 positions matching rekordbox: 1/8 and 64 are the outer "blinking" extremes.
+// parameter1 values for Echo (log scale log2(beats*8)/6, clamped to [0,1]).
 PioneerDDJGRV6.beatFractions = [
+    0.000,  // 1/8 beat  (Echo minimum; F9 blinks — below supported range)
     0.167,  // 1/4 beat
     0.333,  // 1/2 beat
     0.431,  // 3/4 beat
     0.500,  // 1 beat   ← matches Echo default
     0.833,  // 4 beats
     1.000,  // 8 beats  (Echo max)
-    1.000,  // 16 beats (clamped to Echo max)
-    1.000,  // 32 beats (clamped to Echo max)
+    1.000,  // 16 beats (clamped)
+    1.000,  // 32 beats (clamped)
+    1.000,  // 64 beats (clamped; F9 blinks — above supported range)
 ];
-PioneerDDJGRV6.beatIndex = 3; // default: 1 beat
+// F9 Data2 values from official MIDI doc (CC 0x64 on status 0xB4).
+// 0x02 and 0x0B are outside the documented range → hardware blinks the indicator.
+PioneerDDJGRV6.beatF9vals = [0x02, 0x03, 0x04, 0x21, 0x05, 0x07, 0x08, 0x09, 0x0a, 0x0b];
+PioneerDDJGRV6.beatIndex = 4; // default: 1 beat
 
 PioneerDDJGRV6.applyBeatFraction = function () {
     engine.setValue(
@@ -804,12 +815,7 @@ PioneerDDJGRV6.applyBeatFraction = function () {
         "parameter1",
         PioneerDDJGRV6.beatFractions[PioneerDDJGRV6.beatIndex]
     );
-    // F9 beat indicator: sequential position value 1–8 (MIDI doc examples: 07h=8 beats, 0Ah=32 beats)
-    midi.sendShortMsg(0xb4, 0x40, PioneerDDJGRV6.beatIndex + 1);
-    // F3/F4 directional LEDs: lit when navigation is still possible in that direction
-    var maxIdx = PioneerDDJGRV6.beatFractions.length - 1;
-    midi.sendShortMsg(0x94, 0x4a, PioneerDDJGRV6.beatIndex > 0 ? 0x7f : 0x00);
-    midi.sendShortMsg(0x94, 0x4b, PioneerDDJGRV6.beatIndex < maxIdx ? 0x7f : 0x00);
+    midi.sendShortMsg(0xb4, 0x64, PioneerDDJGRV6.beatF9vals[PioneerDDJGRV6.beatIndex]);
 };
 
 PioneerDDJGRV6.beatLeft = function (channel, control, value, status, group) {
