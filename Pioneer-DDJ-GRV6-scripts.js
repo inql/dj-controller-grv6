@@ -17,7 +17,7 @@ PioneerDDJGRV6.lights = {
   },
 };
 
-// Tracks the current F5 detent (0–13); -1 until first touch anchors position.
+// Current F5 position (0-13); -1 until known from the loaded preset or a knob move.
 PioneerDDJGRV6.currentFxPos = -1;
 
 // Global object for timer IDs (keyed by group/channel, then control)
@@ -310,6 +310,16 @@ PioneerDDJGRV6.init = function () {
 
   engine.setValue("[EffectRack1_EffectUnit1]", "show_focus", 1);
   PioneerDDJGRV6.LightOff();
+
+  // Pick up the presets Mixxx restored from the last session.
+  var beatPos = engine.getValue("[EffectRack1_EffectUnit1]", "loaded_chain_preset") - 1;
+  if (beatPos >= 0 && beatPos < PioneerDDJGRV6.beatFxPresetCount) {
+    PioneerDDJGRV6.currentFxPos = beatPos;
+  }
+  var colorPos = engine.getValue("[QuickEffectRack1_[Channel1]]", "loaded_chain_preset") - 1;
+  if (colorPos >= 0 && colorPos < PioneerDDJGRV6.colorFxCount) {
+    PioneerDDJGRV6.colorFxIndex = colorPos;
+  }
   PioneerDDJGRV6.applyBeatFraction();
 
   // Re-send F9 after a short delay: the USB device resets during Mixxx init
@@ -635,32 +645,20 @@ PioneerDDJGRV6.tempoRangeButton = function(channel, control, value, status, grou
     engine.setValue(group, "rateRange", ranges[0]);
 };
 
-// F5: navigate Beat FX chain presets by knob detent position (0x20–0x2D → 0–13).
-// Uses chain presets (not individual effects) so each detent maps to a saved Mixxx
-// preset. Configure exactly 14 chain presets in Mixxx's Beat FX rack in this order:
-//   0 Delay   1 Echo    2 L.C.Echo(→LC Echo*) 3 Spiral(→Phaser) 4 Helix(→Flanger)
-//   5 Reverb  6 Flanger 7 Phaser           8 Filter           9 Trans(→Tremolo)
-//  10 Pitch  11 Roll(→Roll*) 12 Mobius\/(→Tremolo) 13 Mobius/\(→Tremolo)
-// * LC Echo and Roll need the custom Mixxx build (branch feature/grv6-effects).
-// Mixxx has no equivalent for Spiral, Helix, or Mobius; use the
-// closest built-in as a substitute (shown above in parentheses).
-// First touch anchors to whatever preset is currently loaded — no navigation.
+// F5: select a Beat FX chain preset by knob position (0x20-0x2D -> 0-13).
+// install-presets.py puts the 14 GRV6 presets first in Mixxx's preset list, so
+// position N is preset index N + 1 (index 0 is Mixxx's empty '---' preset):
+//   0 Delay   1 Echo    2 LC Echo*  3 Spiral (Phaser)  4 Helix (Flanger)
+//   5 Reverb  6 Flanger 7 Phaser    8 Filter (static HPF)  9 Trans (Tremolo)
+//  10 Pitch  11 Roll*  12 Mobius Up (Tremolo)  13 Mobius Down (Tremolo)
+// * needs the custom Mixxx build (github.com/inql/mixxx, feature/grv6-effects).
+PioneerDDJGRV6.beatFxPresetCount = 14;
+
 PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, group) {
   if (value !== 0x7f) return;
-
-  var targetPos = control - 0x20;
-  var unit = "[EffectRack1_EffectUnit1]";
-
-  if (PioneerDDJGRV6.currentFxPos !== -1) {
-    var delta = targetPos - PioneerDDJGRV6.currentFxPos;
-    var key = delta > 0 ? "next_chain_preset" : "prev_chain_preset";
-    var steps = Math.abs(delta);
-    for (var i = 0; i < steps; i++) {
-      engine.setValue(unit, key, 1);
-    }
-  }
-  PioneerDDJGRV6.currentFxPos = targetPos;
-
+  PioneerDDJGRV6.currentFxPos = control - 0x20;
+  engine.setValue("[EffectRack1_EffectUnit1]", "loaded_chain_preset",
+    PioneerDDJGRV6.currentFxPos + 1);
   // The preset loads on Mixxx's main thread; apply the beat length after it,
   // so the preset's default does not overwrite it.
   engine.beginTimer(50, PioneerDDJGRV6.applyBeatFraction, true);
@@ -796,16 +794,20 @@ PioneerDDJGRV6.colorFxOnOff = function (channel, control, value, status, group) 
   }
 };
 
-// SHIFT + Color FX: cycle through exactly 4 QuickEffect chain presets (all channels).
-// Configure 4 presets in Mixxx's QuickEffect rack in this order:
-//   0 Filter  1 Dub Echo (→Echo preset)  2 Reverb  3 Noise (→Vinyl Distortion preset)
-// Reset super1 to 0.5 on each switch so the new preset starts at center (no effect).
-// <soft_takeover/> on the Color FX knob requires sweeping through 0.5 to engage.
+// SHIFT + Color FX: cycle the 4 GRV6 Color FX presets on all channels.
+// install-presets.py puts them first in the QuickEffect list (index 1-4):
+//   Filter, Dub Echo (Echo), Reverb, Noise (White Noise)
+// super1 is reset to 0.5 (center = off); soft takeover on the Color FX knob
+// requires sweeping through center before it takes effect.
+PioneerDDJGRV6.colorFxCount = 4;
+PioneerDDJGRV6.colorFxIndex = 0;
+
 PioneerDDJGRV6.colorFxSet = function (channel, control, value, status, group) {
   if (value === 0) return;
+  PioneerDDJGRV6.colorFxIndex = (PioneerDDJGRV6.colorFxIndex + 1) % PioneerDDJGRV6.colorFxCount;
   for (var i = 1; i <= 4; i++) {
     var g = "[QuickEffectRack1_[Channel" + i + "]]";
-    engine.setValue(g, "next_chain_preset", 1);
+    engine.setValue(g, "loaded_chain_preset", PioneerDDJGRV6.colorFxIndex + 1);
     engine.setValue(g, "super1", 0.5);
   }
 };

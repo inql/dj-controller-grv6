@@ -23,11 +23,21 @@ The mapping is currently incomplete. Track selection, cueing, playing, the mixer
 work. Performance pads support Hot Cue, Beat Jump, Sampler and Beat Loop modes. MASTER CUE
 toggles master output in the headphones, like in Rekordbox.
 
-Beat FX: the selector knob picks one of 14 Mixxx **chain presets**, one per knob position.
-You have to create these presets yourself in Mixxx's Beat FX rack, in the order listed in
-the comment above `fxSelectAbsolute` in `Pioneer-DDJ-GRV6-scripts.js`. Mixxx has no
-equivalent for L.C.Echo, Spiral, Helix, Roll and Mobius, so those positions use the closest
-built-in effect. The beat division buttons are tuned for Echo's time range only.
+Beat FX: the selector knob loads one of 14 GRV6 chain presets directly by position, and
+SHIFT + Color FX cycles 4 GRV6 Color FX presets. Install them once (with Mixxx closed):
+
+```
+$ ./install-presets.py --settings ~/.mixxx
+```
+
+This puts the GRV6 presets first in Mixxx's preset lists, which the mapping depends on.
+Your other presets are kept after them, and `effects.xml` is backed up to `effects.xml.bak`.
+
+Mixxx has no equivalent for Spiral, Helix, Mobius and the Pioneer sweeping Filter, so those
+use the closest built-in effect. L.C.Echo and Roll use new effects from the custom Mixxx
+build at [inql/mixxx](https://github.com/inql/mixxx/tree/feature/grv6-effects). On stock
+Mixxx those two positions will not load. The beat division buttons set each effect's time
+parameter (Echo max 2 beats, Phaser max 4 beats).
 
 Basic jog-wheel support is implemented: you can scratch and touching the wheel from the top stops playing.
 
