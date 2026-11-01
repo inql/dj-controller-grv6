@@ -17,8 +17,7 @@ PioneerDDJGRV6.lights = {
   },
 };
 
-// Tracks which effect-list position slot 1 is currently at.
-// -1 = unknown; first F5 press anchors to the current hardware position, no navigation.
+// Tracks the current F5 detent (0–13); -1 until first touch anchors position.
 PioneerDDJGRV6.currentFxPos = -1;
 
 // Global object for timer IDs (keyed by group/channel, then control)
@@ -148,6 +147,27 @@ PioneerDDJGRV6.BeatJumpButton.prototype.input = function(channel, control, value
     }
 };
 
+// Beat loop button: toggles a loop of a fixed beat size at the current position.
+// LED tracks beatloop_N_enabled — lit when a loop of exactly this size is active.
+// Beat Loop pad note base: 0x60 (hardware ch 0x97/0x99, same status as other pad modes).
+PioneerDDJGRV6.beatloopSizes = [0.25, 0.5, 1, 2, 4, 8, 16, 32];
+
+PioneerDDJGRV6.BeatloopButton = function(options) {
+    this.loopSize = options.loopSize;
+    components.Button.call(this, options);
+    var self = this;
+    engine.makeConnection(this.group, "beatloop_" + this.loopSize + "_enabled", function(val) {
+        self.send(val > 0 ? 0x7f : 0x00);
+    });
+};
+PioneerDDJGRV6.BeatloopButton.prototype = Object.create(components.Button.prototype);
+PioneerDDJGRV6.BeatloopButton.prototype.constructor = PioneerDDJGRV6.BeatloopButton;
+PioneerDDJGRV6.BeatloopButton.prototype.input = function(channel, control, value, status, group) {
+    if (value === 0x7f) {
+        engine.setValue(this.group, "beatloop_" + this.loopSize + "_toggle", 1);
+    }
+};
+
 // Deck class: wires up play, cue, sync, jog wheel, and performance pads as Components
 PioneerDDJGRV6.DDJDeck = function(deckNumber) {
     components.Deck.call(this, deckNumber);
@@ -189,6 +209,7 @@ PioneerDDJGRV6.DDJDeck = function(deckNumber) {
         this.hotcueButtons = [];
         this.beatjumpButtons = [];
         this.samplerButtons = [];
+        this.beatloopButtons = [];
         for (var pad = 0; pad < 8; pad++) {
             this.hotcueButtons.push(new components.HotcueButton({
                 number: pad + 1,
@@ -204,6 +225,11 @@ PioneerDDJGRV6.DDJDeck = function(deckNumber) {
             this.samplerButtons.push(new components.SamplerButton({
                 number: samplerBase + pad,
                 midi: [padStatus, 0x30 + pad],
+            }));
+            this.beatloopButtons.push(new PioneerDDJGRV6.BeatloopButton({
+                loopSize: PioneerDDJGRV6.beatloopSizes[pad],
+                midi: [padStatus, 0x60 + pad],
+                group: this.currentDeck,
             }));
         }
     }
@@ -609,26 +635,31 @@ PioneerDDJGRV6.tempoRangeButton = function(channel, control, value, status, grou
     engine.setValue(group, "rateRange", ranges[0]);
 };
 
-// F5: navigate to the selected effect position using next_effect/prev_effect cycling.
-// Hardware sends one note per knob detent; control - 0x20 gives the 0-based position.
+// F5: navigate Beat FX chain presets by knob detent position (0x20–0x2D → 0–13).
+// Uses chain presets (not individual effects) so each detent maps to a saved Mixxx
+// preset. Configure exactly 14 chain presets in Mixxx's Beat FX rack in this order:
+//   0 Delay   1 Echo    2 L.C.Echo(→Echo)  3 Spiral(→Phaser)  4 Helix(→Flanger)
+//   5 Reverb  6 Flanger 7 Phaser           8 Filter           9 Trans(→Tremolo)
+//  10 Pitch  11 Roll(→Echo) 12 Mobius\/(→Tremolo) 13 Mobius/\(→Tremolo)
+// Mixxx has no equivalent for L.C.Echo, Spiral, Helix, Roll, or Mobius; use the
+// closest built-in as a substitute (shown above in parentheses).
+// First touch anchors to whatever preset is currently loaded — no navigation.
 PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, group) {
   if (value !== 0x7f) return;
 
   var targetPos = control - 0x20;
-  var slot1 = "[EffectRack1_EffectUnit1_Effect1]";
+  var unit = "[EffectRack1_EffectUnit1]";
 
   if (PioneerDDJGRV6.currentFxPos === -1) {
-    // First touch: anchor to whatever effect is currently loaded, no navigation.
-    // prev_effect wraps around so a "reset to 0" approach is unreliable.
     PioneerDDJGRV6.currentFxPos = targetPos;
     return;
   }
 
   var delta = targetPos - PioneerDDJGRV6.currentFxPos;
-  var key = delta > 0 ? "next_effect" : "prev_effect";
+  var key = delta > 0 ? "next_chain_preset" : "prev_chain_preset";
   var steps = Math.abs(delta);
   for (var i = 0; i < steps; i++) {
-    engine.setValue(slot1, key, 1);
+    engine.setValue(unit, key, 1);
   }
   PioneerDDJGRV6.currentFxPos = targetPos;
 };
@@ -718,6 +749,14 @@ PioneerDDJGRV6.samplerPadInput = function(channel, control, value, status, group
     }
 };
 
+PioneerDDJGRV6.beatloopPadInput = function(channel, control, value, status, group) {
+    var deckIdx = status <= 0x98 ? 0 : 1;
+    var deck = PioneerDDJGRV6.decks[deckIdx];
+    if (deck && deck.beatloopButtons) {
+        deck.beatloopButtons[control - 0x60].input(channel, control, value, status, group);
+    }
+};
+
 // F8 LED: Status 0x94, Data1 0x47, ON=0x7F OFF=0x00 (per official MIDI docs).
 PioneerDDJGRV6.updateFxLed = function (value) {
   midi.sendShortMsg(0x94, 0x47, value > 0 ? 0x7f : 0x00);
@@ -726,6 +765,24 @@ PioneerDDJGRV6.updateFxLed = function (value) {
 // F2 LED: Status 0x96, Data1 0x00, ON=0x7F OFF=0x00 (per official MIDI docs).
 PioneerDDJGRV6.colorFxLed = function (value) {
   midi.sendShortMsg(0x96, 0x00, value > 0 ? 0x7f : 0x00);
+};
+
+// M9 MASTER CUE: toggle like Rekordbox. Press once to route master output into the
+// headphones (headMix -> +1), press again to restore the previous headMix position.
+// LED at 0x96/0x63 follows state.
+PioneerDDJGRV6.masterCueOn = false;
+PioneerDDJGRV6.masterCuePrevMix = null;
+
+PioneerDDJGRV6.masterCue = function (channel, control, value, status, group) {
+  if (value === 0) return;
+  PioneerDDJGRV6.masterCueOn = !PioneerDDJGRV6.masterCueOn;
+  if (PioneerDDJGRV6.masterCueOn) {
+    PioneerDDJGRV6.masterCuePrevMix = engine.getValue("[Master]", "headMix");
+    engine.setValue("[Master]", "headMix", 1);
+  } else if (PioneerDDJGRV6.masterCuePrevMix !== null) {
+    engine.setValue("[Master]", "headMix", PioneerDDJGRV6.masterCuePrevMix);
+  }
+  midi.sendShortMsg(0x96, 0x63, PioneerDDJGRV6.masterCueOn ? 0x7f : 0x00);
 };
 
 // Color FX ON/OFF: toggle QuickEffect enabled on all 4 channels simultaneously.
@@ -737,10 +794,11 @@ PioneerDDJGRV6.colorFxOnOff = function (channel, control, value, status, group) 
   }
 };
 
-// SHIFT + Color FX: cycle to next Color FX preset on all 4 channels.
-// Reset super1 to 0.5 (center = no effect) so the new preset starts neutral.
-// The XML <soft_takeover/> on this knob requires the physical knob to sweep through
-// the current value (0.5) before it takes effect — no abrupt jumps.
+// SHIFT + Color FX: cycle through exactly 4 QuickEffect chain presets (all channels).
+// Configure 4 presets in Mixxx's QuickEffect rack in this order:
+//   0 Filter  1 Dub Echo (→Echo preset)  2 Reverb  3 Noise (→Vinyl Distortion preset)
+// Reset super1 to 0.5 on each switch so the new preset starts at center (no effect).
+// <soft_takeover/> on the Color FX knob requires sweeping through 0.5 to engage.
 PioneerDDJGRV6.colorFxSet = function (channel, control, value, status, group) {
   if (value === 0) return;
   for (var i = 1; i <= 4; i++) {

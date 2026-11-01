@@ -3,7 +3,7 @@
     <info>
         <name>Pioneer DDJ-GRV6</name>
         <author>Jörg Beyer</author>
-        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-04-28 21:38</description>
+        <description>Midi Mapping for the Pioneer DDJ-GRV6, 2026-11-01 15:52</description>
         <forums>TBD</forums>
     </info>
     <controller id="DDJ-GRV6">
@@ -1064,7 +1064,7 @@
                 <key>pfl</key>
                 <status>0x90</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
             </control>
             <control>
                 <description>M7 CH CUE - Deck 2 - normal</description>
@@ -1072,7 +1072,7 @@
                 <key>pfl</key>
                 <status>0x91</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
             </control>
             <control>
                 <description>M7 CH CUE - Deck 3 - normal</description>
@@ -1080,7 +1080,7 @@
                 <key>pfl</key>
                 <status>0x92</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
             </control>
             <control>
                 <description>M7 CH CUE - Deck 4 - normal</description>
@@ -1088,7 +1088,15 @@
                 <key>pfl</key>
                 <status>0x93</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
+            </control>
+            <control>
+                <description>M9 MASTER CUE - toggle master output in headphones</description>
+                <group>[Master]</group>
+                <key>PioneerDDJGRV6.masterCue</key>
+                <status>0x96</status>
+                <midino>0x63</midino>
+                <options><Script-Binding/></options>
             </control>
             <control>
                 <description>M3 TRIM - Deck 1 - normal</description>
@@ -2313,6 +2321,262 @@
                 <midino>0x37</midino>
                 <options><Script-Binding/></options>
             </control>
+            <control>
+                <description>Beat Loop pad 1 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 2 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x61</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 3 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x62</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 4 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x63</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 5 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x64</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 6 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x65</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 7 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x66</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 8 - Deck 1 - normal</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x97</status>
+                <midino>0x67</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 1 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 2 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x61</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 3 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x62</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 4 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x63</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 5 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x64</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 6 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x65</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 7 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x66</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 8 - Deck 1 - shift</description>
+                <group>[Channel1]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x98</status>
+                <midino>0x67</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 1 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 2 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x61</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 3 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x62</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 4 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x63</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 5 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x64</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 6 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x65</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 7 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x66</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 8 - Deck 2 - normal</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x99</status>
+                <midino>0x67</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 1 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x60</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 2 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x61</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 3 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x62</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 4 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x63</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 5 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x64</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 6 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x65</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 7 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x66</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Beat Loop pad 8 - Deck 2 - shift</description>
+                <group>[Channel2]</group>
+                <key>PioneerDDJGRV6.beatloopPadInput</key>
+                <status>0x9A</status>
+                <midino>0x67</midino>
+                <options><Script-Binding/></options>
+            </control>
         </controls>
         <outputs>
             <output>
@@ -2441,7 +2705,7 @@
                 <key>pfl</key>
                 <status>0x90</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
                 <on>0x7F</on>
                 <minimum>0.5</minimum>
             </output>
@@ -2451,7 +2715,7 @@
                 <key>pfl</key>
                 <status>0x91</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
                 <on>0x7F</on>
                 <minimum>0.5</minimum>
             </output>
@@ -2461,7 +2725,7 @@
                 <key>pfl</key>
                 <status>0x92</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
                 <on>0x7F</on>
                 <minimum>0.5</minimum>
             </output>
@@ -2471,7 +2735,7 @@
                 <key>pfl</key>
                 <status>0x93</status>
                 <midino>0x54</midino>
-                <options><Normal/></options>
+                <options><toggle/></options>
                 <on>0x7F</on>
                 <minimum>0.5</minimum>
             </output>

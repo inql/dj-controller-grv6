@@ -423,7 +423,7 @@ def section_mixer(xc, num_decks):
 
     xc.kv["key"] = "pfl"
     xc.kv["midino"] = "0x54"
-    xc.kv["options"] = "<Normal/>"
+    xc.kv["options"] = "<toggle/>"
     xc.kv["on"] = "0x7F"
     xc.kv["minimum"] = "0.5"
     for i in range(num_decks):
@@ -432,6 +432,14 @@ def section_mixer(xc, num_decks):
         xc.kv["status"] = hexfmt(int("0x90", 16) + i)
         xc.print(il, "control", entries)
         xc.print(il, "output", entries + ["on", "minimum"])
+
+    xc.kv["key"] = f"{prefix}.masterCue"
+    xc.kv["group"] = "[Master]"
+    xc.kv["description"] = "M9 MASTER CUE - toggle master output in headphones"
+    xc.kv["options"] = "<Script-Binding/>"
+    xc.kv["status"] = "0x96"
+    xc.kv["midino"] = "0x63"
+    xc.print(il, "control", entries)
 
     xc.kv["key"] = "pregain"
     for i in range(num_decks):
@@ -580,6 +588,7 @@ def section_pads(xc, num_decks):
         ("Hot Cue",   f"{prefix}.hotcuePadInput",   0x00),
         ("Beat Jump", f"{prefix}.beatjumpPadInput",  0x20),
         ("Sampler",   f"{prefix}.samplerPadInput",   0x30),
+        ("Beat Loop", f"{prefix}.beatloopPadInput",  0x60),
     ]
     # (deck_num, normal_status, shift_status)
     pad_decks = [(1, 0x97, 0x98), (2, 0x99, 0x9A)]

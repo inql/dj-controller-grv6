@@ -19,9 +19,15 @@ Feedback welcome
 
 ## Support & known limitations
 
-The mapping is currently incomplete. While selecting a track, cueing and playing, using the
-mixer and fading works, effects are not fully implemented. You can pick an effect and mix it 
-in, but the roation knob to select the effects is not working.
+The mapping is currently incomplete. Track selection, cueing, playing, the mixer and fading
+work. Performance pads support Hot Cue, Beat Jump, Sampler and Beat Loop modes. MASTER CUE
+toggles master output in the headphones, like in Rekordbox.
+
+Beat FX: the selector knob picks one of 14 Mixxx **chain presets**, one per knob position.
+You have to create these presets yourself in Mixxx's Beat FX rack, in the order listed in
+the comment above `fxSelectAbsolute` in `Pioneer-DDJ-GRV6-scripts.js`. Mixxx has no
+equivalent for L.C.Echo, Spiral, Helix, Roll and Mobius, so those positions use the closest
+built-in effect. The beat division buttons are tuned for Echo's time range only.
 
 Basic jog-wheel support is implemented: you can scratch and touching the wheel from the top stops playing.
 
