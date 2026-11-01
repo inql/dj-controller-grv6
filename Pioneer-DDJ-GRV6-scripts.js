@@ -638,10 +638,11 @@ PioneerDDJGRV6.tempoRangeButton = function(channel, control, value, status, grou
 // F5: navigate Beat FX chain presets by knob detent position (0x20–0x2D → 0–13).
 // Uses chain presets (not individual effects) so each detent maps to a saved Mixxx
 // preset. Configure exactly 14 chain presets in Mixxx's Beat FX rack in this order:
-//   0 Delay   1 Echo    2 L.C.Echo(→Echo)  3 Spiral(→Phaser)  4 Helix(→Flanger)
+//   0 Delay   1 Echo    2 L.C.Echo(→LC Echo*) 3 Spiral(→Phaser) 4 Helix(→Flanger)
 //   5 Reverb  6 Flanger 7 Phaser           8 Filter           9 Trans(→Tremolo)
-//  10 Pitch  11 Roll(→Echo) 12 Mobius\/(→Tremolo) 13 Mobius/\(→Tremolo)
-// Mixxx has no equivalent for L.C.Echo, Spiral, Helix, Roll, or Mobius; use the
+//  10 Pitch  11 Roll(→Roll*) 12 Mobius\/(→Tremolo) 13 Mobius/\(→Tremolo)
+// * LC Echo and Roll need the custom Mixxx build (branch feature/grv6-effects).
+// Mixxx has no equivalent for Spiral, Helix, or Mobius; use the
 // closest built-in as a substitute (shown above in parentheses).
 // First touch anchors to whatever preset is currently loaded — no navigation.
 PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, group) {
@@ -650,18 +651,19 @@ PioneerDDJGRV6.fxSelectAbsolute = function (channel, control, value, status, gro
   var targetPos = control - 0x20;
   var unit = "[EffectRack1_EffectUnit1]";
 
-  if (PioneerDDJGRV6.currentFxPos === -1) {
-    PioneerDDJGRV6.currentFxPos = targetPos;
-    return;
-  }
-
-  var delta = targetPos - PioneerDDJGRV6.currentFxPos;
-  var key = delta > 0 ? "next_chain_preset" : "prev_chain_preset";
-  var steps = Math.abs(delta);
-  for (var i = 0; i < steps; i++) {
-    engine.setValue(unit, key, 1);
+  if (PioneerDDJGRV6.currentFxPos !== -1) {
+    var delta = targetPos - PioneerDDJGRV6.currentFxPos;
+    var key = delta > 0 ? "next_chain_preset" : "prev_chain_preset";
+    var steps = Math.abs(delta);
+    for (var i = 0; i < steps; i++) {
+      engine.setValue(unit, key, 1);
+    }
   }
   PioneerDDJGRV6.currentFxPos = targetPos;
+
+  // The preset loads on Mixxx's main thread; apply the beat length after it,
+  // so the preset's default does not overwrite it.
+  engine.beginTimer(50, PioneerDDJGRV6.applyBeatFraction, true);
 };
 
 // F6: route the Beat FX unit to a channel, master, or all samplers.
@@ -843,38 +845,67 @@ PioneerDDJGRV6.levelDepthDirect = function (channel, control, value, status, gro
   engine.setValue(group, "mix", ((PioneerDDJGRV6.f7_msb << 7) | value) / 16383);
 };
 
-// F3/F4 beat division — 8 positions matching the GRV6's F9 indicator LEDs.
-// GRV6 hardware labels: 1/4, 1/2, 3/4, 1, 4, 8, 16, 32 beats.
-// Values are normalized parameter1 for Mixxx's Echo effect (log scale ~1/8..8 beats,
-// formula: log2(beats*8)/6). Values above Echo's 8-beat max clamp to 1.0.
-// Recalibrate if using effects with a different time-parameter range.
-// 9 positions: 1/8 is the lower "blinking" extreme (F9 value 0x02 triggers blink).
-// 64-beat upper extreme omitted — 0x0B does not trigger blinking on the hardware,
-// causing an invisible position that requires two F3 presses to escape.
-// parameter1 values for Echo (log scale log2(beats*8)/6, clamped to [0,1]).
-PioneerDDJGRV6.beatFractions = [
-    0.000,  // 1/8 beat  (Echo minimum; F9 blinks — below supported range)
-    0.167,  // 1/4 beat
-    0.333,  // 1/2 beat
-    0.431,  // 3/4 beat
-    0.500,  // 1 beat   ← matches Echo default
-    0.833,  // 4 beats
-    1.000,  // 8 beats  (Echo max)
-    1.000,  // 16 beats (clamped)
-    1.000,  // 32 beats (clamped)
-];
+// F3/F4 beat division. Hardware LED labels: 1/4, 1/2, 3/4, 1, 4, 8, 16, 32 beats.
+// 1/8 is an extra lower position (F9 value 0x02 makes the 1/4 LED blink).
+// 64 is left out: 0x0B does not blink, so it would be an invisible position.
+PioneerDDJGRV6.beatValues = [1 / 8, 1 / 4, 1 / 2, 3 / 4, 1, 4, 8, 16, 32];
 // F9 Data2 values from official MIDI doc (CC 0x64 on status 0xB4).
-// 0x02 is below the documented range → hardware blinks the 1/4 indicator.
 PioneerDDJGRV6.beatF9vals = [0x02, 0x03, 0x04, 0x21, 0x05, 0x07, 0x08, 0x09, 0x0a];
 PioneerDDJGRV6.beatIndex = 4; // default: 1 beat
 
+PioneerDDJGRV6.clamp = function (value, min, max) {
+  return Math.min(max, Math.max(min, value));
+};
+
+// How each Beat FX preset (by F5 position) takes a beat length.
+// engine.setValue on parameterN uses the effect's real units, not 0..1.
+// Positions without an entry (Reverb, Filter, Pitch) have no time parameter.
+PioneerDDJGRV6.echoTime = {
+  param: "parameter1", // Echo / LC Echo delay_time, 0..2 beats
+  toValue: function (beats) { return PioneerDDJGRV6.clamp(beats, 1 / 8, 2); },
+};
+PioneerDDJGRV6.flangerTime = {
+  param: "parameter1", // Flanger speed, beats per LFO cycle, 1/4..32
+  toValue: function (beats) { return PioneerDDJGRV6.clamp(beats, 1 / 4, 32); },
+};
+PioneerDDJGRV6.phaserTime = {
+  param: "parameter1", // Phaser lfo_period, 0..4 beats
+  toValue: function (beats) { return PioneerDDJGRV6.clamp(beats, 1 / 4, 4); },
+};
+PioneerDDJGRV6.tremoloTime = {
+  param: "parameter2", // Tremolo rate, cycles per beat, 1/4..8
+  toValue: function (beats) { return PioneerDDJGRV6.clamp(1 / beats, 1 / 4, 8); },
+};
+PioneerDDJGRV6.rollTime = {
+  param: "parameter1", // Roll length step 0..7 = 1/16..8 beats
+  toValue: function (beats) {
+    return PioneerDDJGRV6.clamp(Math.round(Math.log(beats) / Math.LN2) + 4, 0, 7);
+  },
+};
+PioneerDDJGRV6.fxTimeByPosition = {
+  0: PioneerDDJGRV6.echoTime,    // Delay
+  1: PioneerDDJGRV6.echoTime,    // Echo
+  2: PioneerDDJGRV6.echoTime,    // L.C.Echo
+  3: PioneerDDJGRV6.phaserTime,  // Spiral (Phaser)
+  4: PioneerDDJGRV6.flangerTime, // Helix (Flanger)
+  6: PioneerDDJGRV6.flangerTime, // Flanger
+  7: PioneerDDJGRV6.phaserTime,  // Phaser
+  9: PioneerDDJGRV6.tremoloTime, // Trans (Tremolo)
+  11: PioneerDDJGRV6.rollTime,   // Roll
+  12: PioneerDDJGRV6.tremoloTime, // Mobius (Tremolo)
+  13: PioneerDDJGRV6.tremoloTime, // Mobius (Tremolo)
+};
+
 PioneerDDJGRV6.applyBeatFraction = function () {
+  var spec = PioneerDDJGRV6.fxTimeByPosition[PioneerDDJGRV6.currentFxPos];
+  if (spec) {
     engine.setValue(
-        "[EffectRack1_EffectUnit1_Effect1]",
-        "parameter1",
-        PioneerDDJGRV6.beatFractions[PioneerDDJGRV6.beatIndex]
+      "[EffectRack1_EffectUnit1_Effect1]",
+      spec.param,
+      spec.toValue(PioneerDDJGRV6.beatValues[PioneerDDJGRV6.beatIndex])
     );
-    midi.sendShortMsg(0xb4, 0x64, PioneerDDJGRV6.beatF9vals[PioneerDDJGRV6.beatIndex]);
+  }
+  midi.sendShortMsg(0xb4, 0x64, PioneerDDJGRV6.beatF9vals[PioneerDDJGRV6.beatIndex]);
 };
 
 PioneerDDJGRV6.beatLeft = function (channel, control, value, status, group) {
@@ -885,7 +916,7 @@ PioneerDDJGRV6.beatLeft = function (channel, control, value, status, group) {
 
 PioneerDDJGRV6.beatRight = function (channel, control, value, status, group) {
     if (value !== 0x7f) return;
-    if (PioneerDDJGRV6.beatIndex < PioneerDDJGRV6.beatFractions.length - 1) {
+    if (PioneerDDJGRV6.beatIndex < PioneerDDJGRV6.beatValues.length - 1) {
         PioneerDDJGRV6.beatIndex++;
     }
     PioneerDDJGRV6.applyBeatFraction();
